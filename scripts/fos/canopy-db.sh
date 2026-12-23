@@ -116,8 +116,9 @@ for g in $(val postgres "SELECT g.rolname FROM pg_auth_members m JOIN pg_roles r
     echo "canopy-db: removed $ROLE from role $g"
 done
 if [ -n "${CANOPY_DB_PASSWORD:-}" ]; then
-    # Passed as a psql variable, so it never shows in ps or in a log line.
-    sql postgres -v pw="$CANOPY_DB_PASSWORD" -c "ALTER ROLE $ROLE PASSWORD :'pw'" >/dev/null
+    # Passed as a psql variable, so it never shows in a log line. The statement
+    # goes in on stdin: psql does not expand :'pw' in a -c command.
+    sql postgres -v pw="$CANOPY_DB_PASSWORD" >/dev/null <<<"ALTER ROLE $ROLE PASSWORD :'pw'"
 fi
 
 # 2. The database (dropped first with --reset).
