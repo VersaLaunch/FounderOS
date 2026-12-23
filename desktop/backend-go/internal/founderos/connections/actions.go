@@ -107,6 +107,7 @@ func (s *Service) PutSecrets(ctx context.Context, slug string, values map[string
 			return EntryDetail{}, err
 		}
 	}
+	s.changed(ctx, e.Slug)
 	s.checkSoon(ctx, e)
 	d, err := s.Get(ctx, e.Slug)
 	if err != nil {
@@ -162,7 +163,7 @@ func (s *Service) RemoveSecret(ctx context.Context, slug, field string, confirm 
 	if !confirm {
 		return platform.ConfirmRequired(lossOf(e) + " Remove the " + f.Label + "?").WithDetail(map[string]string{"loss": lossOf(e), "slug": e.Slug, "field": field})
 	}
-	return s.d.Tx(ctx, func(ctx context.Context, tx pgx.Tx) error {
+	err = s.d.Tx(ctx, func(ctx context.Context, tx pgx.Tx) error {
 		gone, err := deleteSecret(ctx, tx, e.Slug, field)
 		if err != nil {
 			return err
@@ -180,6 +181,10 @@ func (s *Service) RemoveSecret(ctx context.Context, slug, field string, confirm 
 		})
 		return err
 	})
+	if err == nil {
+		s.changed(ctx, e.Slug)
+	}
+	return err
 }
 
 // PutConfig is PUT /connections/:slug/config: non-secret fields only; an
@@ -239,6 +244,7 @@ func (s *Service) PutConfig(ctx context.Context, slug string, values map[string]
 	if err != nil {
 		return EntryDetail{}, err
 	}
+	s.changed(ctx, e.Slug)
 	s.checkSoon(ctx, e)
 	return s.Get(ctx, e.Slug)
 }
@@ -325,6 +331,32 @@ func (s *Service) Credential(ctx context.Context, slug, field string) (secret.Va
 		return secret.Value{}, platform.NotConfigured(e.Name, SetupHref(e.Slug))
 	}
 	return secret.New(v), nil
+}
+
+// Credentials is every field of an entry that has a value for the scoped
+// workspace, resolved as Credential resolves one, with the entry's state,
+// from one load. A field with no value is absent. Only service clients call
+// Reveal on the values.
+func (s *Service) Credentials(ctx context.Context, slug string) (map[string]secret.Value, StatusInfo, error) {
+	e, ok := Resolve(slug)
+	if !ok || !e.Connectable() {
+		return nil, StatusInfo{}, platform.NotFound()
+	}
+	if s.isForced() {
+		return nil, StatusInfo{}, platform.NotConfigured(e.Name, SetupHref(e.Slug))
+	}
+	sn, err := s.load(ctx)
+	if err != nil {
+		return nil, StatusInfo{}, err
+	}
+	out := map[string]secret.Value{}
+	for _, f := range e.Fields {
+		if v, _ := s.fieldValue(sn, e, f); v != "" {
+			out[f.Name] = secret.New(v)
+		}
+	}
+	v, d := s.view(sn, s.resolve(ctx, sn, e, scope(ctx).UserID))
+	return out, StatusInfo{State: d.State, Usable: d.Usable, Fake: d.Fake, Detail: d.Detail, CheckedAt: v.CheckedAt, Href: SetupHref(e.Slug)}, nil
 }
 
 // OAuthToken is a user's access token for an OAuth entry (agents pass the

@@ -160,6 +160,7 @@ func Build(cfg platform.Config, pool *pgxpool.Pool, rdb *redis.Client) *platform
 
 	// Service clients (X11, X14) and service links (X16).
 	llm.Attach(d, llm.New(d))
+	wireWorkspaceModel(d) // a key saved in Connections reaches the model layer (M10 §5.2)
 	mc, mf := miosa.New(cfg)
 	miosa.Attach(d, mc, mf)
 	compute.ProvideFake(d, mf)

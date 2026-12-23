@@ -43,6 +43,7 @@ type Service struct {
 
 	mu        sync.RWMutex
 	bases     map[string]string // check base URL overrides (tests point them at fixture servers)
+	onChange  []func(ctx context.Context, slug string)
 	providers func(name string) (OAuthProvider, bool)
 	scenarios map[string]fakes.Scenario
 	onRead    bool
@@ -191,6 +192,25 @@ func (s *Service) provider(name string) (OAuthProvider, bool) {
 }
 
 func (s *Service) now() time.Time { return s.d.Now().UTC() }
+
+// OnChange registers fn to run after an entry's saved keys or settings change
+// in the scoped workspace (PutSecrets, RemoveSecret, PutConfig), once the
+// change is committed. A module that keeps what Credentials returned drops it
+// here.
+func (s *Service) OnChange(fn func(ctx context.Context, slug string)) {
+	s.mu.Lock()
+	s.onChange = append(s.onChange, fn)
+	s.mu.Unlock()
+}
+
+func (s *Service) changed(ctx context.Context, slug string) {
+	s.mu.RLock()
+	fns := append([]func(context.Context, string){}, s.onChange...)
+	s.mu.RUnlock()
+	for _, fn := range fns {
+		fn(ctx, slug)
+	}
+}
 
 func scope(ctx context.Context) platform.Scope {
 	sc, _ := platform.ScopeFrom(ctx)

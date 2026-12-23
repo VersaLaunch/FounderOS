@@ -14,6 +14,7 @@ import (
 	"github.com/rhl/businessos-backend/internal/founderos/fakes"
 	"github.com/rhl/businessos-backend/internal/founderos/platform"
 	"github.com/rhl/businessos-backend/internal/founderos/usage"
+	"golang.org/x/sync/singleflight"
 )
 
 // DefaultMaxSteps caps the tool loop (§6.9).
@@ -34,6 +35,21 @@ type Choice struct {
 // Resolver returns the workspace's Choice (ok false: use the install's).
 type Resolver func(ctx context.Context) (Choice, bool, error)
 
+// Workspace is the model credentials in effect for one workspace, as its
+// Connections entry holds them (M10 §5.2): a key the workspace saved wins over
+// the install's, and is the only provider where the install has none.
+type Workspace struct {
+	AnthropicKey string
+	GatewayURL   string
+	GatewayKey   string
+	// State is Connections' honest state of those credentials, from its own
+	// free check. Empty reads as key_saved.
+	State platform.ServiceState
+}
+
+// WorkspaceSource returns ctx's Workspace; the zero value means it has none.
+type WorkspaceSource func(ctx context.Context) (Workspace, error)
+
 // Service is the llm layer.
 type Service struct {
 	d         *platform.Deps
@@ -43,10 +59,32 @@ type Service struct {
 	fake      *fakes.Switch
 	whyNot    string // why no provider is set up
 
-	mu       sync.RWMutex
-	resolver Resolver
-	scripted Provider // the demo workspace's scripted model (W12 §3.11, D25)
+	mu        sync.RWMutex
+	resolver  Resolver
+	workspace WorkspaceSource
+	scripted  Provider // the demo workspace's scripted model (W12 §3.11, D25)
+
+	// newAnthropic builds the provider for a workspace's own key (tests point
+	// it at a recorded server).
+	newAnthropic func(key string) Provider
+
+	// What each workspace holds in Connections, kept for ownTTL: ProviderFor
+	// is asked many times a request (once per agent in a list), and each read
+	// is a database round trip.
+	ownMu    sync.Mutex
+	ownCache map[uuid.UUID]ownEntry
+	ownLoad  singleflight.Group
 }
+
+type ownEntry struct {
+	w  Workspace
+	at time.Time
+}
+
+// ownTTL bounds how long a workspace's credentials are trusted without a
+// reread. ForgetWorkspace drops them at once when Connections changes them on
+// this server; the TTL covers a change made on another one.
+const ownTTL = 5 * time.Second
 
 // New builds the layer from the install config (SPEC Q4):
 // FOS_FAKES=llm or LLM_PROVIDER=stub selects the stub; else LLM_PROVIDER
@@ -107,6 +145,126 @@ func (s *Service) SetResolver(r Resolver) {
 	s.mu.Unlock()
 }
 
+// SetWorkspaceSource installs the source of a workspace's own model
+// credentials (Connections).
+func (s *Service) SetWorkspaceSource(src WorkspaceSource) {
+	s.mu.Lock()
+	s.workspace = src
+	s.mu.Unlock()
+	s.ownMu.Lock()
+	s.ownCache = nil
+	s.ownMu.Unlock()
+}
+
+// ForgetWorkspace drops what is kept of a workspace's Connections
+// credentials, so the next call rereads them (they just changed).
+func (s *Service) ForgetWorkspace(id uuid.UUID) {
+	s.ownMu.Lock()
+	delete(s.ownCache, id)
+	s.ownMu.Unlock()
+}
+
+// own is what ctx's workspace holds in Connections. The install stub and a
+// demo workspace never read it (fakes stay fakes, D25), and a call with no
+// workspace has none.
+func (s *Service) own(ctx context.Context) Workspace {
+	s.mu.RLock()
+	src := s.workspace
+	s.mu.RUnlock()
+	if src == nil || s.Fake() || s.d.InDemo(ctx) {
+		return Workspace{}
+	}
+	sc, ok := platform.ScopeFrom(ctx)
+	if !ok {
+		return Workspace{}
+	}
+	id := sc.WorkspaceID
+	s.ownMu.Lock()
+	e, hit := s.ownCache[id]
+	s.ownMu.Unlock()
+	if hit && time.Since(e.at) < ownTTL {
+		return e.w
+	}
+	// One read per workspace at a time: callers that arrive together share it.
+	v, err, _ := s.ownLoad.Do(id.String(), func() (any, error) {
+		w, err := src(ctx)
+		if err != nil {
+			return Workspace{}, err
+		}
+		now := time.Now()
+		s.ownMu.Lock()
+		if s.ownCache == nil {
+			s.ownCache = map[uuid.UUID]ownEntry{}
+		}
+		for k, old := range s.ownCache {
+			if now.Sub(old.at) >= ownTTL {
+				delete(s.ownCache, k) // keys aren't kept past their use
+			}
+		}
+		s.ownCache[id] = ownEntry{w: w, at: now}
+		s.ownMu.Unlock()
+		return w, nil
+	})
+	if err != nil {
+		return Workspace{}
+	}
+	return v.(Workspace)
+}
+
+// supplies reports whether w's credentials stand in for the install's
+// provider of that name: they exist and aren't simply the install's own.
+func (s *Service) supplies(name string, w Workspace) bool {
+	switch name {
+	case "anthropic":
+		return w.AnthropicKey != "" && w.AnthropicKey != s.cfg.AnthropicKey
+	case "openai_compat":
+		return w.GatewayURL != "" && w.GatewayKey != "" && (w.GatewayURL != s.cfg.GatewayURL || w.GatewayKey != s.cfg.GatewayKey)
+	}
+	return false
+}
+
+// ownName is the provider w's credentials name when nothing else chose one,
+// in New's order: anthropic, then the gateway.
+func ownName(w Workspace) string {
+	switch {
+	case w.AnthropicKey != "":
+		return "anthropic"
+	case w.GatewayURL != "" && w.GatewayKey != "":
+		return "openai_compat"
+	}
+	return ""
+}
+
+// ownProvider builds provider name from w's credentials (supplies is true).
+func (s *Service) ownProvider(name string, w Workspace) Provider {
+	if name == "openai_compat" {
+		return NewOpenAICompat(w.GatewayURL, w.GatewayKey, nil)
+	}
+	if s.newAnthropic != nil {
+		return s.newAnthropic(w.AnthropicKey)
+	}
+	return NewAnthropic(w.AnthropicKey, "", nil)
+}
+
+// OwnState is the honest state of the provider ctx's calls use when the
+// workspace's own credentials supply it. ok is false when the install's
+// provider answers instead: read the shared health check then (Health is one
+// answer for the whole install, so it can't speak for one workspace's key).
+func (s *Service) OwnState(ctx context.Context) (platform.ServiceState, bool) {
+	w := s.own(ctx)
+	name := s.def
+	if name == "" {
+		name = ownName(w)
+	}
+	if !s.supplies(name, w) {
+		return "", false
+	}
+	if w.State == "" || w.State == platform.StateNotSetUp {
+		return platform.StateKeySaved, true // the credentials exist; they just have no check yet
+	}
+	return w.State, true
+}
+
 // Fake reports whether the stub is the install's provider.
 func (s *Service) Fake() bool { return s.def == "stub" }
 
@@ -131,12 +289,16 @@ func (s *Service) ShowsFake(ctx context.Context) bool {
 }
 
 // ProviderFor is the provider ctx shows: in a demo workspace the one the
-// agents look set up with (anthropic), never "" or stub.
+// agents look set up with (anthropic), never "" or stub. Where the install
+// has none, it is the one the workspace's own Connections credentials name.
 func (s *Service) ProviderFor(ctx context.Context) string {
 	if s.d.InDemo(ctx) {
 		return "anthropic"
 	}
-	return s.def
+	if s.def != "" {
+		return s.def
+	}
+	return ownName(s.own(ctx))
 }
 
 // Provider returns the install's provider name ("" when not set up).
@@ -245,6 +407,19 @@ func (s *Service) pick(ctx context.Context, req Request) (Provider, string, erro
 				if v != "" {
 					models[k] = v
 				}
+			}
+		}
+	}
+	// The workspace's own credentials (Connections, M10 §5.2) come before the
+	// install's: a saved key wins, and it is the provider where the install
+	// has none. own is empty for the install stub and in a demo workspace.
+	if p == nil {
+		if w := s.own(ctx); w != (Workspace{}) {
+			if name == "" {
+				name = ownName(w)
+			}
+			if s.supplies(name, w) {
+				p = s.ownProvider(name, w)
 			}
 		}
 	}

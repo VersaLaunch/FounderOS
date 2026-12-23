@@ -601,18 +601,27 @@ func (s *Service) AppendSystemMessage(ctx context.Context, threadID uuid.UUID, m
 func (s *Service) Context(ctx context.Context) (ThreadContext, error) {
 	out := ThreadContext{Model: ModelState{State: string(platform.StateNotSetUp)}, ConductorState: "missing", MemoryState: "not_configured"}
 	setup := "/connections#llm"
-	if l := llm.From(s.d); l != nil && l.ProviderFor(ctx) != "" {
-		p := l.ProviderFor(ctx)
-		model := l.Models()[llm.RoleAgent]
-		out.Model.Provider, out.Model.Model, out.Model.Fake = &p, &model, l.ShowsFake(ctx)
-		out.Model.State = string(platform.StateKeySaved)
-	} else {
+	// ownState is set when the workspace's own Connections credentials supply
+	// the provider: the install-wide health check below can't speak for them.
+	var ownState *platform.ServiceState
+	if l := llm.From(s.d); l != nil {
+		if p := l.ProviderFor(ctx); p != "" {
+			model := l.Models()[llm.RoleAgent]
+			out.Model.Provider, out.Model.Model, out.Model.Fake = &p, &model, l.ShowsFake(ctx)
+			out.Model.State = string(platform.StateKeySaved)
+			if st, own := l.OwnState(ctx); own {
+				ownState = &st
+				out.Model.State = string(st)
+			}
+		}
+	}
+	if out.Model.Provider == nil {
 		out.Model.Setup = &setup
 	}
 	for _, h := range s.d.Services.Check(ctx, false) {
 		switch h.Service {
 		case "llm":
-			if out.Model.Provider != nil {
+			if out.Model.Provider != nil && ownState == nil {
 				out.Model.State = string(h.State)
 				if h.Fake {
 					out.Model.Fake = true
