@@ -40,6 +40,11 @@ export function isConfirmRequired(e: unknown): e is ConnectionsError {
   return e instanceof ConnectionsError && e.status === 412;
 }
 
+/** 429 on Test: the server ran this check in the last 10 s, so nothing failed. */
+export function isRateLimited(e: unknown): e is ConnectionsError {
+  return e instanceof ConnectionsError && e.status === 429;
+}
+
 type Result<T> = { data?: T; error?: unknown; response: Response };
 
 async function call<T>(what: string, fn: () => Promise<Result<T>>): Promise<T> {

@@ -23,6 +23,8 @@ export type ConnectionsMockOptions = {
   afterCheck?: 'live' | 'error';
   /** Whether the install has the OAuth apps. Default true. */
   oauthApps?: boolean;
+  /** The server's limit: a second Test of a slug inside 10 s answers 429 rate_limited. Default off. */
+  testLimit?: boolean;
 };
 
 type FieldState = { set: boolean; last4: string | null; source: 'workspace' | 'install' | null };
@@ -57,6 +59,7 @@ const LABEL: Record<MockConnState, [string, 'ok' | 'warn' | 'err' | 'off']> = {
 export function connectionsMock(opts: ConnectionsMockOptions = {}) {
   const fakes = new Set(opts.fakes ?? []);
   const slots = new Map<string, Slot>();
+  const tested = new Map<string, number>();
   for (const c of CATALOGUE) {
     let st: MockConnState = c.kind === 'catalogue' ? 'not_set_up' : (opts.states?.[c.slug] ?? opts.state ?? 'not_set_up');
     if (fakes.has(c.slug) && st === 'live') st = 'key_saved';
@@ -222,6 +225,11 @@ export function connectionsMock(opts: ConnectionsMockOptions = {}) {
       return true;
     }
     if (method === 'POST' && sub === 'test') {
+      if (opts.testLimit) {
+        const last = tested.get(c.slug);
+        if (last !== undefined && Date.now() - last < 10_000) return fail(route, 429, 'rate_limited', 'One test every 10 seconds. Try again shortly.').then(() => true);
+        tested.set(c.slug, Date.now());
+      }
       check(slot, c.slug);
       const v = view(c);
       await reply(route, { state: v.state, ok: v.state === 'live', latency_ms: v.state === 'not_set_up' ? null : 184, detail: v.state === 'not_set_up' ? 'Nothing to check: no key is saved.' : v.detail, checked_at: slot.checkedAt, capabilities: v.capabilities });

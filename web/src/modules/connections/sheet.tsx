@@ -21,6 +21,7 @@ import {
   connectionQuery,
   disconnectOAuth,
   isConfirmRequired,
+  isRateLimited,
   putConfig,
   putSecrets,
   removeSecret,
@@ -85,7 +86,10 @@ export function ConnectionSheet({ slug, role, returnTo }: { slug: string; role: 
       const r = await testConnection(slug);
       if (!r.ok) toast.error(`${d.name} check failed`, { description: r.detail });
     } catch (e) {
-      toast.error(`${d.name} check failed`, { description: e instanceof Error ? e.message : String(e) });
+      // A card's Test runs the check as it opens this sheet, so a second Test
+      // inside the server's 10 s limit is refused: the check ran, it didn't fail.
+      if (isRateLimited(e)) toast({ title: `${d.name} was checked a moment ago`, description: e.message });
+      else toast.error(`${d.name} check failed`, { description: e instanceof Error ? e.message : String(e) });
     } finally {
       setTesting(false);
       void refresh();

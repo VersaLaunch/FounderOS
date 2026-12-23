@@ -101,3 +101,25 @@ test.describe('checks and scopes', () => {
     expect(start?.body).toEqual({ return_to: '/studio' });
   });
 });
+
+test.describe('a second Test inside the limit', () => {
+  test.use({ apiOptions: { connectionsOptions: { states: { optimalengine: 'live' }, testLimit: true } } });
+  // The second Test is refused with a 429 (the browser logs it).
+  test.use({ expectedHttpErrors: ['/api/v1/fos/connections/optimalengine/test'] });
+
+  test("a card's Test, then the sheet's: checked a moment ago, never check failed", async ({ page, api }) => {
+    const tests = () => api.calls.filter((c) => c.method === 'POST' && c.url.pathname.endsWith('/connections/optimalengine/test')).length;
+    await page.goto('/connections');
+    // The card's Test opens the sheet and runs the check itself.
+    await page.locator('[id="optimalengine"]').getByRole('button', { name: 'Test' }).click();
+    const sheet = page.getByTestId('connection-sheet');
+    await expect(sheet).toHaveAttribute('data-state', 'live');
+    await expect.poll(tests).toBe(1);
+    await sheet.getByRole('button', { name: 'Test' }).click();
+    await expect(page.getByText('OptimalEngine was checked a moment ago')).toBeVisible();
+    await expect(page.getByText('One test every 10 seconds. Try again shortly.')).toBeVisible();
+    expect(tests()).toBe(2);
+    await expect(page.getByText('OptimalEngine check failed')).toHaveCount(0);
+    await expect(sheet).toHaveAttribute('data-state', 'live');
+  });
+});
