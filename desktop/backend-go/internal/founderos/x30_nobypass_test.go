@@ -65,7 +65,6 @@ var directPool = map[string]string{
 	"blueprint/store.go:JobRuns":              "fos_job_health(), a SECURITY DEFINER read of upstream's job queue health; no workspace rows",
 	"components.go:registerComponents":        "Postgres health: pool.Config() for host and database name, and Ping; no query",
 	"usage/service.go:Notify":                 "upstream notifications rows (sqlc CreateNotification) for the bell",
-	"connections/actions.go:Repair":           "upstream background_jobs (EnqueueJob) for the links repair; the activity row goes through Activity.Record",
 	"settings/adapters.go:Scan":               "upstream Gmail provider and EmailAnalyzerService (the onboarding inbox scan writes upstream tables)",
 
 	// W01-SEC-06b, 06e, 16a (migrations 221, 226): account security before

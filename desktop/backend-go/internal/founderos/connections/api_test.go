@@ -13,6 +13,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/rhl/businessos-backend/internal/founderos/connections"
+	"github.com/rhl/businessos-backend/internal/founderos/fostest"
 	"github.com/rhl/businessos-backend/internal/founderos/platform"
 	"github.com/rhl/businessos-backend/internal/founderos/settings"
 )
@@ -310,6 +311,24 @@ func TestConnectionsToolsReadOnly(t *testing.T) {
 		if m["setup_href"] != "/connections#attio" {
 			t.Fatalf("no Set up href: %s", raw)
 		}
+	}
+}
+
+// TestRepairQueuesOnUpstreamLogin: Repair puts fos-links-repair on upstream's
+// queue through upstream's login. With the logins split (W01-SEC-03a) fos_app
+// holds no privilege on background_jobs, so enqueueing on FounderOS's own pool
+// answered 500 (permission denied) on every click.
+func TestRepairQueuesOnUpstreamLogin(t *testing.T) {
+	e := newEnv(t)
+	e.d.Upstream = fostest.UpstreamFor(t, e.pool)
+	a := e.tenant("repair")
+	const queued = `SELECT count(*) FROM background_jobs WHERE job_type = 'fos-links-repair' AND payload->>'workspace_id' = $1`
+	if n := e.count(queued, a.ws.String()); n != 0 {
+		t.Fatalf("%d repair jobs before the call", n)
+	}
+	want(t, e.do("POST", base+"/optimalengine/repair", &a.manager, a.ws, nil), http.StatusAccepted)
+	if n := e.count(queued, a.ws.String()); n != 1 {
+		t.Fatalf("%d repair jobs queued, want 1", n)
 	}
 }
 

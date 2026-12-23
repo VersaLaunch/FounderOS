@@ -281,13 +281,15 @@ func (s *Service) Test(ctx context.Context, slug string) (TestResult, error) {
 }
 
 // Repair is POST /connections/optimalengine/repair: enqueue fos-links-repair
-// for this workspace on upstream's job queue.
+// for this workspace on upstream's job queue. The queue is upstream's table,
+// so the write goes through upstream's login: fos_app holds no privilege on
+// background_jobs (W01-SEC-03a).
 func (s *Service) Repair(ctx context.Context) error {
 	if s.d.DB == nil {
 		return platform.NotConfigured("The database", "")
 	}
 	ws := scope(ctx).WorkspaceID
-	if _, err := services.NewBackgroundJobsService(s.d.DB).EnqueueJob(ctx, links.JobType, map[string]interface{}{"workspace_id": ws.String()}, 5, 3, nil); err != nil {
+	if _, err := services.NewBackgroundJobsService(s.d.UpstreamDB()).EnqueueJob(ctx, links.JobType, map[string]interface{}{"workspace_id": ws.String()}, 5, 3, nil); err != nil {
 		return platform.Internal(err)
 	}
 	_, err := s.d.Activity.Record(ctx, s.d.DB, platform.Entry{
