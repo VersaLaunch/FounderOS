@@ -490,6 +490,13 @@ func (s *Service) Run(ctx context.Context, req Request) (Result, error) {
 
 	for step := 1; step <= req.MaxSteps; step++ {
 		turn := Turn{Model: model, System: req.System, Messages: history, Tools: specs, MaxTokens: req.MaxTokens}
+		if ws, ok := p.(WebSearcher); ok && req.WebSearch != nil && ws.SupportsWebSearch() {
+			w := *req.WebSearch
+			if w.MaxUses <= 0 {
+				w.MaxUses = DefaultWebSearchUses
+			}
+			turn.WebSearch = &w
+		}
 
 		// The spend gate runs before every call (§6.9).
 		est := s.estimate(p, turn)
@@ -560,6 +567,20 @@ func (s *Service) Run(ctx context.Context, req Request) (Result, error) {
 		history = append(history, tr.Message)
 		u := tr.Usage
 		emit(Event{Type: EventStep, Step: step, Usage: &u, CostCents: cost, Model: tr.Model, Stop: tr.Stop})
+		for _, st := range tr.ServerTools {
+			in, _ := json.Marshal(map[string]string{"query": st.Query})
+			emit(Event{Type: EventServerTool, Step: step, Text: st.Summary, Stop: serverToolStatus(st),
+				Block: &Block{Type: BlockToolUse, ToolUseID: st.ID, Name: st.Name, Input: in}})
+		}
+		if tr.Stop == StopPause {
+			// The provider paused a long search turn: the assistant message is
+			// already in history, and sending it back continues the turn.
+			if step == req.MaxSteps {
+				res.Stop = StopMaxSteps
+				return s.finish(res, history, req, total, known), nil
+			}
+			continue
+		}
 
 		calls := tr.Message.ToolCalls()
 		if tr.Stop != StopToolUse || len(calls) == 0 {
@@ -674,7 +695,13 @@ func (s *Service) estimate(p Provider, t Turn) *float64 {
 		b, _ := json.Marshal(ts.Schema)
 		chars += len(ts.Name) + len(ts.Description) + len(b)
 	}
-	c, ok := CostCents(t.Model, Usage{In: int64(chars/4+1) + media, Out: int64(t.MaxTokens)})
+	u := Usage{In: int64(chars/4+1) + media, Out: int64(t.MaxTokens)}
+	if t.WebSearch != nil {
+		// The ceiling: every allowed search runs. Their results are input
+		// tokens the estimate can't see, as with any tool result.
+		u.WebSearches = int64(t.WebSearch.MaxUses)
+	}
+	c, ok := CostCents(t.Model, u)
 	if !ok {
 		return nil
 	}
@@ -688,4 +715,12 @@ func (s *Service) record(ctx context.Context, e platform.UsageEvent) (uuid.UUID,
 		return u.Record(ctx, e)
 	}
 	return s.d.Spend.Record(ctx, e)
+}
+
+// serverToolStatus is "ok" or "error" for an EventServerTool's Stop field.
+func serverToolStatus(st ServerToolUse) string {
+	if st.Failed {
+		return "error"
+	}
+	return "ok"
 }

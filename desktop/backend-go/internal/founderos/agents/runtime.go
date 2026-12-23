@@ -509,6 +509,7 @@ func (s *Service) runModel(ctx context.Context, t *turn, system string, history 
 	}
 	tc := t.toolCtx(ctx)
 	var tools []llm.Tool
+	search := false
 	for name := range t.grants {
 		tool, ok := LookupTool(s.d, name)
 		if !ok {
@@ -520,6 +521,11 @@ func (s *Service) runModel(ctx context.Context, t *turn, system string, history 
 		if ok, _ := tool.configured(tc); !ok {
 			continue
 		}
+		if tool.Server {
+			// The provider runs it inside the model call (web_search.go).
+			search = search || tool.Name == WebSearchTool
+			continue
+		}
 		t.tools[name] = tool
 		tools = append(tools, llm.Tool{Name: tool.Name, Description: tool.Description, Schema: tool.schema, Class: tool.Class, Run: t.runTool})
 	}
@@ -528,6 +534,10 @@ func (s *Service) runModel(ctx context.Context, t *turn, system string, history 
 		System: system, Messages: history, Tools: tools, MaxSteps: t.agent.MaxSteps,
 		Source: llm.Source{Module: Module, AgentID: &aid, UserID: t.job.UserID}, Gate: t.gate,
 		OnEvent: func(e llm.Event) { t.onEvent(ctx, e) },
+	}
+	if search {
+		req.WebSearch = &llm.WebSearch{}
+		req.System += webSearchPrompt
 	}
 	if t.agent.ModelOverride != nil {
 		req.Model = *t.agent.ModelOverride
@@ -557,6 +567,8 @@ func (t *turn) onEvent(ctx context.Context, e llm.Event) {
 		t.text.WriteString(e.Text)
 		t.mu.Unlock()
 		t.emit(EvToken, map[string]any{"run_id": t.run.ID, "message_id": t.replyID, "text": e.Text}, 0)
+	case llm.EventServerTool:
+		t.serverTool(ctx, e)
 	case llm.EventStep:
 		var st Step
 		err := t.s.d.Tx(context.WithoutCancel(ctx), func(ctx context.Context, tx pgx.Tx) error {

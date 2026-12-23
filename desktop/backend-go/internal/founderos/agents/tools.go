@@ -64,6 +64,13 @@ type Tool struct {
 	Untrusted bool
 	NeverAuto bool
 
+	// OptIn keeps the tool out of the default grants: an agent has it only
+	// when someone grants it (web_search.go).
+	OptIn bool
+	// Server marks a tool the model provider runs inside the model call. It
+	// is never sent to the model as one of ours and its Run is never called.
+	Server bool
+
 	schema  map[string]any
 	secrets []string
 }

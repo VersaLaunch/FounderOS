@@ -208,7 +208,7 @@ func (s *Service) EnsureBuiltins(ctx context.Context) error {
 func (s *Service) defaultGrants(b BuiltinAgent) []Grant {
 	byName := map[string]Grant{}
 	for _, t := range Tools(s.d) {
-		if t.Class == platform.ClassRead {
+		if t.Class == platform.ClassRead && !t.OptIn {
 			byName[t.Name] = Grant{ToolName: t.Name, AutoApprove: t.DefaultAutoApprove, Locked: t.Locked && t.Module == b.Module}
 		}
 	}

@@ -151,6 +151,9 @@ type Request struct {
 	MaxTokens int // per model call; default 16000
 	Source    Source
 	OnEvent   func(Event) // streaming callback; called on the Run goroutine
+	// WebSearch lets the model search the web through the provider's own
+	// search tool, where the provider has one (Claude). Nil: no web search.
+	WebSearch *WebSearch
 	Gate      ToolGate
 	Confirmed bool // the spend confirm (412) was already accepted
 }
@@ -163,7 +166,10 @@ const (
 	EventToolCall   EventType = "tool_call"   // the model asked for a tool
 	EventToolResult EventType = "tool_result" // a tool finished
 	EventStep       EventType = "step"        // one model call finished (usage, cost)
-	EventDone       EventType = "done"        // the run finished
+	// EventServerTool is a tool the provider ran itself inside the model call
+	// (web search): Block names it and holds its input, Text is the outcome.
+	EventServerTool EventType = "server_tool"
+	EventDone       EventType = "done" // the run finished
 )
 
 // Event is one streaming callback.
@@ -184,6 +190,9 @@ type Usage struct {
 	Out        int64 `json:"out"`
 	CacheRead  int64 `json:"cache_read"`
 	CacheWrite int64 `json:"cache_write"` // part of In; priced at the write rate
+	// WebSearches counts the provider's web searches in the call; each is
+	// billed on top of tokens (prices.go, WebSearchCents).
+	WebSearches int64 `json:"web_searches,omitempty"`
 }
 
 func (u *Usage) add(o Usage) {
@@ -191,6 +200,7 @@ func (u *Usage) add(o Usage) {
 	u.Out += o.Out
 	u.CacheRead += o.CacheRead
 	u.CacheWrite += o.CacheWrite
+	u.WebSearches += o.WebSearches
 }
 
 // Stop reasons (normalized across providers).
@@ -200,6 +210,9 @@ const (
 	StopMaxTokens = "max_tokens"
 	StopRefusal   = "refusal"
 	StopMaxSteps  = "max_steps" // the loop hit MaxSteps with tool calls pending
+	// StopPause: the provider paused a long server-tool turn; sending the
+	// assistant message back unchanged continues it.
+	StopPause = "pause_turn"
 )
 
 // Result is what Run returns. Messages are the turns Run added (assistant
@@ -214,4 +227,22 @@ type Result struct {
 	Provider      string      `json:"provider"`
 	Model         string      `json:"model"`
 	UsageEventIDs []uuid.UUID `json:"usage_event_ids"`
+}
+
+// WebSearch is the provider's server-side web search for one Run: the
+// provider runs the searches and bills each one (WebSearchCents).
+type WebSearch struct {
+	MaxUses int // searches allowed in one turn; default DefaultWebSearchUses
+}
+
+// DefaultWebSearchUses caps a turn's searches when WebSearch.MaxUses is unset.
+const DefaultWebSearchUses = 3
+
+// ServerToolUse is one tool call the provider ran inside the model call.
+type ServerToolUse struct {
+	ID      string
+	Name    string // web_search
+	Query   string
+	Summary string // "3 results: ..." or the provider's error code
+	Failed  bool
 }

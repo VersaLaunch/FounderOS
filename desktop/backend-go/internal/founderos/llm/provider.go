@@ -27,6 +27,14 @@ type Turn struct {
 	Messages  []Message
 	Tools     []ToolSpec
 	MaxTokens int
+	// WebSearch asks for the provider's own web search (set by Run only for
+	// a provider that implements WebSearcher).
+	WebSearch *WebSearch
+}
+
+// WebSearcher is a provider with a server-side web search tool.
+type WebSearcher interface {
+	SupportsWebSearch() bool
 }
 
 // TurnResult is one model call's answer.
@@ -36,6 +44,8 @@ type TurnResult struct {
 	Usage   Usage
 	Ref     string // the provider's message id
 	Model   string // the model that answered
+	// ServerTools are the calls the provider ran itself during this turn.
+	ServerTools []ServerToolUse
 }
 
 // Provider is one model backend.

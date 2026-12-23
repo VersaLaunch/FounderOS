@@ -90,6 +90,7 @@ var egressTable = map[string]EgressDecl{
 var untrustedTable = map[string]string{
 	"agents_activity_recent":  "tool results and replies of other runs",
 	"agents_dispatch_run":     "a cloud computer's command output",
+	"agents_web_search":       "pages from the open web",
 	"brain_ask":               "answers built from ingested pages",
 	"brain_files":             "ingested file names",
 	"brain_read":              "ingested pages",

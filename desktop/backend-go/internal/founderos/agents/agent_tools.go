@@ -91,6 +91,7 @@ func (s *Service) agentBySlug(tc ToolCtx, slug string) (Agent, error) {
 // registerOwnTools adds §7.2's tools (called once, from From).
 func (s *Service) registerOwnTools() {
 	d := s.d
+	s.registerWebSearch()
 	RegisterTool(d, Tool{
 		Name: "agents_list", Module: Module, Class: platform.ClassRead, Args: toolListArgs{},
 		Description: "List the workspace's agents: slug, name, role, department and status.",

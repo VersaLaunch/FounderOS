@@ -74,5 +74,11 @@ func CostCents(model string, u Usage) (float64, bool) {
 	}
 	usd := (float64(uncached)*in + float64(u.CacheWrite)*p.CacheWritePerM +
 		float64(u.CacheRead)*p.CacheReadPerM + float64(u.Out)*out) / 1e6
-	return math.Round(usd*100*10000) / 10000, true
+	cents := usd*100 + float64(u.WebSearches)*WebSearchCents
+	return math.Round(cents*10000) / 10000, true
 }
+
+// WebSearchCents is the price of one web search on the Claude API, on top of
+// the tokens its results use: $10 per 1,000 searches (Claude docs, web search
+// tool, read 2026-12-23). A search that fails is not billed.
+const WebSearchCents = 1.0

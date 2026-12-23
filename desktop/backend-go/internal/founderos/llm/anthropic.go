@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"strings"
 
 	"github.com/anthropics/anthropic-sdk-go/v2"
 	"github.com/anthropics/anthropic-sdk-go/v2/option"
@@ -62,6 +63,15 @@ func (a *Anthropic) Complete(ctx context.Context, t Turn, onText func(string)) (
 		}
 		params.Tools = append(params.Tools, anthropic.ToolUnionParam{OfTool: &tp})
 	}
+	if t.WebSearch != nil {
+		// Claude's own web search. "direct" keeps the plain shape: the search
+		// call and its results as blocks of this message, no code execution
+		// in between (the tool's default from 20260209 on).
+		params.Tools = append(params.Tools, anthropic.ToolUnionParam{OfWebSearchTool20260318: &anthropic.WebSearchTool20260318Param{
+			MaxUses:        anthropic.Int(int64(t.WebSearch.MaxUses)),
+			AllowedCallers: []string{"direct"},
+		}})
+	}
 
 	stream := a.client.Messages.NewStreaming(ctx, params)
 	msg := anthropic.Message{}
@@ -81,10 +91,29 @@ func (a *Anthropic) Complete(ctx context.Context, t Turn, onText func(string)) (
 	}
 
 	out := Message{Role: "assistant", Native: msg.ToParam()}
+	var server []ServerToolUse
+	var sources []webSource
 	for _, b := range msg.Content {
 		switch v := b.AsAny().(type) {
 		case anthropic.TextBlock:
 			out.Content = append(out.Content, Block{Type: BlockText, Text: v.Text})
+			for _, c := range v.Citations {
+				if w := c.AsWebSearchResultLocation(); c.Type == "web_search_result_location" && w.URL != "" {
+					sources = addSource(sources, w.URL, w.Title)
+				}
+			}
+		case anthropic.ServerToolUseBlock:
+			var in struct {
+				Query string `json:"query"`
+			}
+			_ = json.Unmarshal([]byte(v.JSON.Input.Raw()), &in)
+			server = append(server, ServerToolUse{ID: v.ID, Name: string(v.Name), Query: in.Query})
+		case anthropic.WebSearchToolResultBlock:
+			for i := range server {
+				if server[i].ID == v.ToolUseID {
+					server[i].Summary, server[i].Failed = searchSummary(v.Content)
+				}
+			}
 		case anthropic.ToolUseBlock:
 			raw := json.RawMessage(v.JSON.Input.Raw())
 			if len(raw) == 0 {
@@ -93,25 +122,91 @@ func (a *Anthropic) Complete(ctx context.Context, t Turn, onText func(string)) (
 			out.Content = append(out.Content, Block{Type: BlockToolUse, ToolUseID: v.ID, Name: v.Name, Input: raw})
 		}
 	}
+	// Claude's terms ask that an answer shown to people keeps its sources: the
+	// citations ride on text blocks, which this layer flattens, so the pages
+	// cited go under the text.
+	if len(sources) > 0 {
+		out.Content = append(out.Content, Block{Type: BlockText, Text: sourcesText(sources)})
+		if onText != nil {
+			onText(sourcesText(sources))
+		}
+	}
 	u := msg.Usage
 	return TurnResult{
 		Message: out,
 		Stop:    normalizeAnthropicStop(string(msg.StopReason)),
 		Usage: Usage{
-			In:         u.InputTokens + u.CacheCreationInputTokens,
-			Out:        u.OutputTokens,
-			CacheRead:  u.CacheReadInputTokens,
-			CacheWrite: u.CacheCreationInputTokens,
+			In:          u.InputTokens + u.CacheCreationInputTokens,
+			Out:         u.OutputTokens,
+			CacheRead:   u.CacheReadInputTokens,
+			CacheWrite:  u.CacheCreationInputTokens,
+			WebSearches: u.ServerToolUse.WebSearchRequests,
 		},
-		Ref:   msg.ID,
-		Model: string(msg.Model),
+		Ref:         msg.ID,
+		Model:       string(msg.Model),
+		ServerTools: server,
 	}, nil
+}
+
+// SupportsWebSearch: Claude runs web search itself (WebSearcher).
+func (*Anthropic) SupportsWebSearch() bool { return true }
+
+type webSource struct{ url, title string }
+
+func addSource(list []webSource, url, title string) []webSource {
+	for _, s := range list {
+		if s.url == url {
+			return list
+		}
+	}
+	return append(list, webSource{url: url, title: title})
+}
+
+// sourcesText lists the cited pages as markdown links, in citation order.
+func sourcesText(list []webSource) string {
+	var b strings.Builder
+	b.WriteString("\n\nSources:\n")
+	for _, s := range list {
+		title := strings.TrimSpace(s.title)
+		if title == "" {
+			title = s.url
+		}
+		title = strings.NewReplacer("[", "(", "]", ")").Replace(title)
+		fmt.Fprintf(&b, "- [%s](%s)\n", title, s.url)
+	}
+	return b.String()
+}
+
+// searchSummary is a search result block in a few words: the count and the
+// first titles, or the provider's error code.
+func searchSummary(c anthropic.WebSearchToolResultBlockContentUnion) (string, bool) {
+	if c.ErrorCode != "" {
+		return "The search failed: " + string(c.ErrorCode) + ".", true
+	}
+	res := c.AsWebSearchResultBlockArray()
+	if len(res) == 0 {
+		return "No results.", false
+	}
+	var titles []string
+	for i, r := range res {
+		if i == 3 {
+			break
+		}
+		titles = append(titles, strings.TrimSpace(r.Title))
+	}
+	n := "results"
+	if len(res) == 1 {
+		n = "result"
+	}
+	return fmt.Sprintf("%d %s: %s", len(res), n, strings.Join(titles, "; ")), false
 }
 
 func normalizeAnthropicStop(s string) string {
 	switch s {
-	case "end_turn", "stop_sequence", "pause_turn":
+	case "end_turn", "stop_sequence":
 		return StopEndTurn
+	case "pause_turn":
+		return StopPause
 	case "tool_use":
 		return StopToolUse
 	case "max_tokens":

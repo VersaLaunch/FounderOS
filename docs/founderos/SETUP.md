@@ -224,6 +224,13 @@ Every name the Go server reads goes in `desktop/backend-go/.env` unless the row 
 | `LLM_MODEL_DEEP` | `claude-opus-5-5` | no | the `deep` role |
 | `LLM_MODEL_CHEAP` | `claude-haiku-5-5` | no | the `cheap` role (Studio's shot tags and labels) |
 
+**Web search for agents.** An agent granted `agents_web_search` can search the web through Claude's own web search tool; Claude runs the searches inside the model call. It is not in a new agent's default tools: grant it on the agent's sheet (or `PUT /api/v1/fos/agents/<id>/tools`).
+- It works only with the Anthropic provider, from an install key or a key saved in Connections. A gateway and the stub model have no web search, and the tool then reads Not set up.
+- A turn may make up to 3 searches. Anthropic bills each one at $10 per 1,000 on top of tokens (read 2026-12-23). The spend gate's estimate covers them, and the call's cost in Usage includes them.
+- The pages an answer cites are listed under it as Sources. Each search shows in the chat and the run feed as an `agents_web_search` step with its query.
+- A page's text is outside text: a turn that searched asks before any tool that sends data out, even on an auto-approve grant. The query itself is written by the model and leaves FounderOS, and FounderOS can't approve a call Claude runs itself, so grant it only to agents that should search.
+- If web search is switched off for the organization in the Claude Console, the model call fails with Claude's error.
+
 ### OptimalEngine
 
 | Var | Default | Required | What it does |
