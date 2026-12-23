@@ -167,7 +167,14 @@ func (h *NotificationHandler) Stream(c *gin.Context) {
 	// Stream events
 	for {
 		select {
-		case event := <-ch:
+		case event, ok := <-ch:
+			if !ok {
+				// The broadcaster dropped this client (idle past its timeout,
+				// too slow, or shutdown) and closed the channel. End the
+				// stream so the client reconnects: a closed channel never
+				// blocks, so looping on it writes empty events flat out.
+				return
+			}
 			c.SSEvent(event.Type, event.Data)
 			c.Writer.Flush()
 		case <-c.Request.Context().Done():
