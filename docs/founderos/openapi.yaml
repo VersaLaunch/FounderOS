@@ -4862,6 +4862,22 @@ components:
           type:
             - string
             - 'null'
+        source_id:
+          type:
+            - string
+            - 'null'
+          maxLength: 1024
+          description: >-
+            Optional. A stable name for the document, chosen by the caller (brain-sync sends obsidian:<vault>/<path of
+            the note>). Absent, null or empty: every send is a new document, as before. Otherwise 1 to 1,024 characters
+            with no control characters, no U+FFFD and no white space at either end, else 400 invalid_source_id. It is
+            compared exactly as sent (no trimming, case folding or Unicode normalisation). FounderOS sends it to the
+            engine as text:<source_id>, so it never matches a file upload, a web page, a skill or a Studio document. The
+            engine keys the document by the workspace's engine workspace and that id and replaces it when the same pair
+            comes again: the document keeps its id (oe_signal_id is the same every time) and its text, title and node
+            become the new ones. The limits of that replacement (copies the engine filed in other nodes) are in
+            docs/founderos/SETUP.md, brain-sync. It is kept beside the stored text, so Retry sends it again. Another
+            source_id is another document; no route removes one.
     BrainIngestURLInput:
       type: object
       required:
@@ -36328,7 +36344,9 @@ paths:
         - sessionCookie: []
       description: >-
         Sent to OE /api/ingest; indexed when OE returns a signal_id. An OE failure is a 502 oe_failed with OE's message,
-        and the row stays failed (with that error) for Retry.
+        and the row stays failed (with that error) for Retry. With a source_id the text replaces the document sent
+        before under the same source_id in this workspace (see BrainIngestTextInput.source_id); each send is still its
+        own row in the ingest log.
       parameters:
         - $ref: '#/components/parameters/WorkspaceHeader'
         - $ref: '#/components/parameters/IdempotencyKey'

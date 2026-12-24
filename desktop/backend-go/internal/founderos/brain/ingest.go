@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"mime/multipart"
@@ -11,6 +12,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"github.com/google/uuid"
@@ -30,11 +32,60 @@ var (
 	nodeRe = regexp.MustCompile(`^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$`)
 )
 
-// TextInput is POST /brain/ingest/text.
+// TextInput is POST /brain/ingest/text. SourceID is optional: a stable name
+// for the document, chosen by the caller (see checkSourceID).
 type TextInput struct {
-	Title string  `json:"title"`
-	Text  string  `json:"text"`
-	Node  *string `json:"node"`
+	Title    string  `json:"title"`
+	Text     string  `json:"text"`
+	Node     *string `json:"node"`
+	SourceID *string `json:"source_id"`
+}
+
+// SourceIDMax is the most characters a text ingest's source_id may have.
+const SourceIDMax = 1024
+
+// sourceIDFile is the name a text ingest's source_id is kept under, beside
+// its text (<ws>/brain/<ingest id>/source_id.txt), so Retry sends it again.
+const sourceIDFile = "source_id.txt"
+
+// checkSourceID is the rule for a text ingest's source_id. Absent, null or
+// empty is none, and the route behaves as it did before the field existed.
+// Otherwise it is 1 to 1,024 characters with no control characters, no
+// U+FFFD (what invalid UTF-8 or a lone surrogate becomes when the JSON is
+// read, so two different names can't arrive as one) and no white space at
+// either end. It is compared exactly as sent: no trimming, no case folding
+// and no Unicode normalisation, so a caller that wants one id per document on
+// every machine normalises its names itself.
+func checkSourceID(id *string) (string, error) {
+	if id == nil || *id == "" {
+		return "", nil
+	}
+	s := *id
+	bad := platform.BadRequest("invalid_source_id", "source_id is 1 to 1,024 characters, with no control characters and no space at either end.")
+	if !utf8.ValidString(s) || utf8.RuneCountInString(s) > SourceIDMax || strings.TrimSpace(s) != s {
+		return "", bad
+	}
+	for _, r := range s {
+		if unicode.IsControl(r) || r == utf8.RuneError {
+			return "", bad
+		}
+	}
+	return s, nil
+}
+
+// engineSourceID is the source id the engine gets for a text ingest's
+// source_id. The engine keys a document by its workspace and this id (the
+// first 32 hex characters of SHA-256 of both, Intake.context_id_for_source)
+// and replaces the document when the same pair comes again. Every FounderOS
+// workspace has an engine workspace and a key of its own, so one workspace
+// never reaches another's documents; the "text:" namespace keeps a pasted or
+// synced document from replacing a file upload ("upload:<name>"), a web page
+// (its URL), a skill or a Studio document of the same workspace.
+func engineSourceID(id string) string {
+	if id == "" {
+		return ""
+	}
+	return "text:" + id
 }
 
 // URLInput is POST /brain/ingest/url.
@@ -80,7 +131,9 @@ func (s *Service) store() (*storage.Store, error) {
 }
 
 // IngestText is POST /brain/ingest/text: the text is kept in storage (so
-// Retry can resend it), then sent to /api/ingest.
+// Retry can resend it), then sent to /api/ingest. With a source_id the text
+// replaces the document sent before under the same source_id in this
+// workspace's brain; without one each send is a new document.
 func (s *Service) IngestText(ctx context.Context, in TextInput) (Ingest, error) {
 	title := strings.TrimSpace(in.Title)
 	if title == "" || len([]rune(title)) > 300 {
@@ -96,6 +149,10 @@ func (s *Service) IngestText(ctx context.Context, in TextInput) (Ingest, error) 
 	if err != nil {
 		return Ingest{}, err
 	}
+	sourceID, err := checkSourceID(in.SourceID)
+	if err != nil {
+		return Ingest{}, err
+	}
 	if err := s.requireIngest(ctx); err != nil {
 		return Ingest{}, err
 	}
@@ -106,12 +163,17 @@ func (s *Service) IngestText(ctx context.Context, in TextInput) (Ingest, error) 
 	if err := s.keep(ctx, &row, "text.md", strings.NewReader(in.Text)); err != nil {
 		return Ingest{}, err
 	}
+	if sourceID != "" {
+		if err := s.keepSourceID(ctx, row.ID, sourceID); err != nil {
+			return Ingest{}, err
+		}
+	}
 	row, err = s.begin(ctx, row)
 	if err != nil {
 		return Ingest{}, err
 	}
 	job := s.events().StartIngest(ctx, ingestSource(row.Kind, nil, nil), 1) // 2.2 B-57
-	out, err := s.sendText(ctx, row, oe.IngestInput{Text: in.Text, Title: title, Node: deref(node)})
+	out, err := s.sendText(ctx, row, oe.IngestInput{Text: in.Text, Title: title, Node: deref(node), SourceID: engineSourceID(sourceID)})
 	job.ItemDone()
 	if err != nil {
 		return out, err
@@ -179,6 +241,51 @@ func (s *Service) keep(ctx context.Context, row *Ingest, name string, r io.Reade
 	}
 	row.storageKey = &key
 	return nil
+}
+
+// keepSourceID stores a text ingest's source_id beside its text, so a Retry
+// sends the same source_id and replaces the same document instead of adding
+// a copy that nothing replaces later. The ingests table has no column for it.
+func (s *Service) keepSourceID(ctx context.Context, ingestID uuid.UUID, id string) error {
+	st, err := s.store()
+	if err != nil {
+		return err
+	}
+	sc, _ := platform.ScopeFrom(ctx)
+	key, err := storage.Key(sc.WorkspaceID, Module, ingestID.String(), sourceIDFile)
+	if err != nil {
+		return err
+	}
+	_, err = st.Put(ctx, key, strings.NewReader(id), storage.PutOptions{ContentType: storage.ContentTypeFor(sourceIDFile)})
+	return err
+}
+
+// keptSourceID is the source_id kept for a text ingest: "" when it was sent
+// without one. A kept file that can't be read is an error, so a Retry never
+// quietly drops the source_id.
+func (s *Service) keptSourceID(ctx context.Context, st *storage.Store, ingestID uuid.UUID) (string, error) {
+	sc, _ := platform.ScopeFrom(ctx)
+	key, err := storage.Key(sc.WorkspaceID, Module, ingestID.String(), sourceIDFile)
+	if err != nil {
+		return "", err
+	}
+	rc, _, err := st.Get(ctx, key, nil)
+	if errors.Is(err, storage.ErrNotFound) {
+		return "", nil
+	}
+	if err != nil {
+		return "", err
+	}
+	defer rc.Close()
+	b, err := io.ReadAll(io.LimitReader(rc, 4*SourceIDMax+1))
+	if err != nil {
+		return "", err
+	}
+	id := string(b)
+	if id == "" {
+		return "", fmt.Errorf("the kept source_id is empty")
+	}
+	return checkSourceID(&id)
 }
 
 // begin writes the ingest row (sending) and its activity entry.
@@ -505,6 +612,7 @@ func (s *Service) RetryIngest(ctx context.Context, id uuid.UUID) (Ingest, error)
 		return row, err
 	}
 	var data []byte
+	var sourceID string
 	if row.Kind != IngestURL {
 		if row.storageKey == nil {
 			return row, platform.Conflict("no_original", "The original of this ingest wasn't kept, so it can't be retried; add it again.")
@@ -521,6 +629,11 @@ func (s *Service) RetryIngest(ctx context.Context, id uuid.UUID) (Ingest, error)
 		rc.Close()
 		if err != nil {
 			return row, err
+		}
+		if row.Kind == IngestText {
+			if sourceID, err = s.keptSourceID(ctx, st, row.ID); err != nil {
+				return row, platform.Conflict("no_original", "The source_id kept with this ingest can't be read, so it isn't retried (that would add a second copy to the brain); send it again.")
+			}
 		}
 	}
 	var out Ingest
@@ -551,7 +664,7 @@ func (s *Service) RetryIngest(ctx context.Context, id uuid.UUID) (Ingest, error)
 		case row.Kind == IngestFile && row.Filename != nil && assetExts[strings.ToLower(path.Ext(*row.Filename))] != "":
 			signal, cause = s.oeAsset(bctx, *row.Filename, data)
 		default:
-			src := ""
+			src := engineSourceID(sourceID)
 			if row.Filename != nil {
 				src = "upload:" + *row.Filename
 			}
