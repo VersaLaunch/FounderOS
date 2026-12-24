@@ -35,8 +35,8 @@ describe('setupHrefFor (M10 §5.6)', () => {
   });
 
   it('every slug in the generated catalogue resolves to itself', () => {
-    expect(CONNECTION_SLUGS).toHaveLength(69);
-    expect(CONNECTABLE_SLUGS).toHaveLength(21);
+    expect(CONNECTION_SLUGS).toHaveLength(70);
+    expect(CONNECTABLE_SLUGS).toHaveLength(22);
     for (const s of CONNECTION_SLUGS) expect(resolveSlug(s)).toBe(s);
     expect(resolveSlug('instagram')).toBeNull();
   });
@@ -72,8 +72,8 @@ describe('the board model', () => {
     expect(s.yours.map((e) => e.slug).sort()).toEqual(['attio', 'stripe']);
     expect(s.popular.every((e) => e.popular && e.state === 'not_set_up' && e.kind !== 'catalogue')).toBe(true);
     const all = [...s.core, ...s.yours, ...s.popular, ...s.byCategory.flatMap((c) => c.items)].map((e) => e.slug);
-    expect(new Set(all).size).toBe(69);
-    expect(all).toHaveLength(69);
+    expect(new Set(all).size).toBe(70);
+    expect(all).toHaveLength(70);
     expect(s.byCategory.every((c) => c.items.length > 0 && c.category !== 'Core')).toBe(true);
   });
 
@@ -141,7 +141,7 @@ describe('<SetupLink> and useConnection', () => {
       items: [
         { slug: 'stripe', name: 'Stripe', tagline: '', category: 'Finance', kind: 'service', scope: 'workspace_or_install', popular: true, state: 'key_saved', label: 'Key saved', tone: 'warn', usable: true, fake: true, detail: 'A fake is answering.', checked_at: null, source: 'install', capabilities: [], setup_href: '/connections#stripe' },
       ],
-      summary: { live: 0, key_saved: 1, error: 0, not_set_up: 68, connectable: 21, fakes: ['stripe'] },
+      summary: { live: 0, key_saved: 1, error: 0, not_set_up: 69, connectable: 22, fakes: ['stripe'] },
       next_cursor: null,
     };
     qc.setQueryData(connectionKeys.list, list);
@@ -166,7 +166,7 @@ describe('<SetupLink> and useConnection', () => {
 
   it('an entry missing from the list reads Not set up', async () => {
     const qc = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: Infinity } } });
-    qc.setQueryData(connectionKeys.list, { items: [], summary: { live: 0, key_saved: 0, error: 0, not_set_up: 69, connectable: 21, fakes: [] }, next_cursor: null });
+    qc.setQueryData(connectionKeys.list, { items: [], summary: { live: 0, key_saved: 0, error: 0, not_set_up: 70, connectable: 22, fakes: [] }, next_cursor: null });
     function Probe() {
       const c = useConnection('gmail');
       return <span data-testid="c">{`${c.state} ${c.usable}`}</span>;

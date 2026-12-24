@@ -31,6 +31,7 @@ func (e *env) setServiceEnv() {
 		"ZERNIO_API_KEY": "zernio-key-00001", "APIFY_TOKEN": "apify-token-00001", "TRAKYO_API_KEY": "trakyo-key-00001",
 		"ATTIO_API_KEY": "attio-key-00001", "GHL_API_KEY": "ghl-key-00001", "GHL_LOCATION_ID": "loc_1",
 		"STRIPE_SECRET_KEY": "sk_test_000001", "MANYCHAT_API_KEY": "manychat-key-00001",
+		"PORTAL_URL": "https://portal.invalid", "PORTAL_AGENT_API_KEY": "portal-agent-key-0000000000000000001",
 		"GOOGLE_CLIENT_ID": "g", "MICROSOFT_CLIENT_ID": "m", "SLACK_CLIENT_ID": "s", "NOTION_CLIENT_ID": "n",
 		"LINEAR_CLIENT_ID": "l", "HUBSPOT_CLIENT_ID": "h", "CLICKUP_CLIENT_ID": "c", "AIRTABLE_CLIENT_ID": "a",
 	} {
@@ -53,7 +54,7 @@ func (e *env) connectAll(u fostest.User) {
 	e.providers(ps...)
 }
 
-// TestKeyPresentIsNeverLive: over all 21 connectable entries, a present key
+// TestKeyPresentIsNeverLive: over all 22 connectable entries, a present key
 // is Live only with a passing check against that key under 15 minutes old.
 // No check, a stale fingerprint, an old success and a failed check never
 // read Live (§9.5).
@@ -170,7 +171,7 @@ func strPtr(s string) *string { return &s }
 // path: never Live, always marked fake; without a credential, Not set up
 // but usable (§9.5, §6.13).
 func TestFakeNeverLive(t *testing.T) {
-	all := []string{"llm", "miosa", "cintel", "zernio", "apify", "oe", "stripe"}
+	all := []string{"llm", "miosa", "cintel", "zernio", "apify", "oe", "stripe", "portal"}
 	e := newEnv(t, allCreds, func(c *platform.Config) {
 		for _, f := range all {
 			c.Fakes[f] = true

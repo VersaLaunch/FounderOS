@@ -45,6 +45,7 @@ export const CONNECTION_SLUGS = [
   'trakyo',
   'attio',
   'gohighlevel',
+  'portal',
   'stripe',
   'manychat',
   'gmail',

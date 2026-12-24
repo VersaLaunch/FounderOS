@@ -1,0 +1,32 @@
+{
+  "_fixture": {
+    "source": "the Client Portal agent API contract (docs/agent-api.md) and its own example answer tests/fixtures/agent-api/health.json, which the Portal tests prove its code makes",
+    "verified_live": false,
+    "recorded": "2026-12-23"
+  },
+  "routes": {
+    "/api/agent/v1/health": {
+      "status": 200,
+      "body": {
+        "data": {
+          "ok": true,
+          "version": "v1",
+          "routes": [
+            "GET /api/agent/v1/health",
+            "GET /api/agent/v1/clients",
+            "GET /api/agent/v1/clients/:id",
+            "GET /api/agent/v1/projects",
+            "GET /api/agent/v1/projects/:id",
+            "GET /api/agent/v1/tickets",
+            "GET /api/agent/v1/tickets/:id",
+            "GET /api/agent/v1/leads",
+            "GET /api/agent/v1/leads/:id",
+            "GET /api/agent/v1/billing/summary",
+            "GET /api/agent/v1/activity"
+          ]
+        },
+        "asOf": "2026-12-20T15:00:00.000Z"
+      }
+    }
+  }
+}

@@ -24505,7 +24505,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description The whole catalogue (69 entries, a bounded list), filtered */
+            /** @description The whole catalogue (70 entries, a bounded list), filtered */
             200: {
                 headers: {
                     [name: string]: unknown;

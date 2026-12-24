@@ -64,6 +64,8 @@ const CANARY = {
   ATTIO_API_KEY: "attio-canary-sec10-000000000000",
   GHL_API_KEY: "ghl-canary-sec10-000000000000",
   TRAKYO_API_KEY: "trk-canary-sec10-000000000000",
+  PORTAL_URL: "https://portal.canary-sec10.dev",
+  PORTAL_AGENT_API_KEY: "portal-canary-sec10-000000000000000000",
 };
 
 // Web push keys, as `make fos-push-keys` makes them (a fresh P-256 pair per

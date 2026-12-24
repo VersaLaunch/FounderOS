@@ -15,7 +15,7 @@ Where keys come from:
 - **Install keys** (OptimalEngine, Cloud computers, the Content Lab engine) are
   read from the install's `.env` only. Set them there and restart.
 - **Workspace keys** (models, Zernio, Apify, Trakyo, Attio, GoHighLevel,
-  Stripe, ManyChat) can be saved per workspace by an admin in Connections; a
+  Client Portal, Stripe, ManyChat) can be saved per workspace by an admin in Connections; a
   saved key wins over the install's `.env`. Saved keys are sealed with
   `TOKEN_ENCRYPTION_KEY`, shown only as "Saved, ends a1b2" (no ending under 12
   characters, and only to managers and up), and never sent back.
@@ -94,6 +94,19 @@ serves Funnel's sample world through the real clients instead.
 ### GoHighLevel
 
 `GHL_API_KEY` and `GHL_LOCATION_ID`. The check reads the location.
+
+<a id="connections-client-portal"></a>
+### Client Portal
+
+`PORTAL_URL` (the Portal's https address; plain http only to this machine) and
+`PORTAL_AGENT_API_KEY` (the key the Portal itself has in its own
+`PORTAL_AGENT_API_KEY`, 32 or more characters). The check calls
+`GET /api/agent/v1/health` with the key and never follows a redirect. A Portal
+with no key set answers 404, which the check reports as its agent API switched
+off. This connection is the Client Portal window: read-only agent tools, each
+granted agent by agent. `docs/founderos/SETUP.md` ("Client Portal window") says
+how to switch it on at both ends, what each tool returns and what personal data
+it reads. `FOS_FAKES=portal` serves the Portal's own example answers instead.
 
 <a id="connections-stripe"></a>
 ### Stripe

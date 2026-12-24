@@ -1,0 +1,91 @@
+{
+  "data": [
+    {
+      "id": "user_ada",
+      "name": "Ada Lovelace",
+      "company": "Bright Bakery",
+      "accountStatus": "active",
+      "createdAt": "2026-01-05T12:00:00.000Z",
+      "projects": [
+        {
+          "id": "proj_bakery",
+          "name": "Bright Bakery site",
+          "clientId": "user_ada",
+          "stage": "live",
+          "siteUrl": "https://brightbakery.example",
+          "createdAt": "2026-01-06T10:00:00.000Z",
+          "billing": {
+            "status": "active",
+            "bucket": "active",
+            "method": "stripe",
+            "billedUnderProjectId": null,
+            "monthlyPrice": {
+              "cents": 14900,
+              "currency": "usd",
+              "stripeStatus": "active",
+              "periodEnd": "2026-12-31",
+              "capturedAt": "2026-12-20T06:00:00.000Z"
+            }
+          }
+        },
+        {
+          "id": "proj_bakery_store",
+          "name": "Bright Bakery store",
+          "clientId": "user_ada",
+          "stage": "building",
+          "siteUrl": null,
+          "createdAt": "2026-06-01T10:00:00.000Z",
+          "billing": {
+            "status": "active",
+            "bucket": "active",
+            "method": "stripe",
+            "billedUnderProjectId": "proj_bakery",
+            "monthlyPrice": null
+          }
+        }
+      ],
+      "openTicketCount": 2,
+      "ticketsAwaitingVersa": 1,
+      "openFailedPaymentCount": 0
+    },
+    {
+      "id": "user_ben",
+      "name": "Ben \"Benny\" O'Brien <b>",
+      "company": "Corner Café ☕",
+      "accountStatus": "active",
+      "createdAt": "2026-03-10T09:30:00.000Z",
+      "projects": [
+        {
+          "id": "proj_cafe",
+          "name": "Corner Café",
+          "clientId": "user_ben",
+          "stage": "onboarding",
+          "siteUrl": null,
+          "createdAt": "2026-03-11T10:00:00.000Z",
+          "billing": {
+            "status": "past_due",
+            "bucket": "at_risk",
+            "method": "stripe",
+            "billedUnderProjectId": null,
+            "monthlyPrice": {
+              "cents": 9900,
+              "currency": "usd",
+              "stripeStatus": "past_due",
+              "periodEnd": "2026-12-31",
+              "capturedAt": "2026-12-20T06:00:01.000Z"
+            }
+          }
+        }
+      ],
+      "openTicketCount": 1,
+      "ticketsAwaitingVersa": 0,
+      "openFailedPaymentCount": 1
+    }
+  ],
+  "page": {
+    "limit": 2,
+    "offset": 0,
+    "nextOffset": 2
+  },
+  "asOf": "2026-12-20T15:00:00.000Z"
+}

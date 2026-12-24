@@ -1,0 +1,133 @@
+{
+  "data": {
+    "id": "user_ada",
+    "name": "Ada Lovelace",
+    "company": "Bright Bakery",
+    "email": "ada@example.test",
+    "phone": "+15555550101",
+    "smsOptOut": false,
+    "accountStatus": "active",
+    "createdAt": "2026-01-05T12:00:00.000Z",
+    "contacts": [
+      {
+        "id": "cc_1",
+        "name": "Grace Hopper",
+        "email": "grace@example.test",
+        "phone": "+15555550111",
+        "relationship": "Manager"
+      }
+    ],
+    "projects": [
+      {
+        "id": "proj_bakery",
+        "name": "Bright Bakery site",
+        "clientId": "user_ada",
+        "stage": "live",
+        "siteUrl": "https://brightbakery.example",
+        "createdAt": "2026-01-06T10:00:00.000Z",
+        "billing": {
+          "status": "active",
+          "bucket": "active",
+          "method": "stripe",
+          "billedUnderProjectId": null,
+          "monthlyPrice": {
+            "cents": 14900,
+            "currency": "usd",
+            "stripeStatus": "active",
+            "periodEnd": "2026-12-31",
+            "capturedAt": "2026-12-20T06:00:00.000Z"
+          }
+        }
+      },
+      {
+        "id": "proj_bakery_store",
+        "name": "Bright Bakery store",
+        "clientId": "user_ada",
+        "stage": "building",
+        "siteUrl": null,
+        "createdAt": "2026-06-01T10:00:00.000Z",
+        "billing": {
+          "status": "active",
+          "bucket": "active",
+          "method": "stripe",
+          "billedUnderProjectId": "proj_bakery",
+          "monthlyPrice": null
+        }
+      }
+    ],
+    "openTicketCount": 2,
+    "ticketsAwaitingVersa": 1,
+    "openTickets": [
+      {
+        "id": "tkt_1",
+        "subject": "The menu page shows last week's specials",
+        "type": "bug",
+        "status": "open",
+        "priority": "high",
+        "projectId": "proj_bakery",
+        "ageDays": 10,
+        "turn": "versa",
+        "waitingDays": 10
+      },
+      {
+        "id": "tkt_2",
+        "subject": "Question about my invoice",
+        "type": "billing",
+        "status": "awaiting_client",
+        "priority": "normal",
+        "projectId": null,
+        "ageDays": 19,
+        "turn": "client",
+        "waitingDays": 18
+      }
+    ],
+    "failedPayments": [],
+    "lastContact": {
+      "lastInboundAt": "2026-12-17T08:00:00.000Z",
+      "lastOutboundAt": "2026-12-19T10:00:00.000Z",
+      "lastContactAt": "2026-12-19T10:00:00.000Z",
+      "daysSinceInbound": 3,
+      "daysSinceOutbound": 1,
+      "daysSinceContact": 1,
+      "channels": {
+        "tickets": {
+          "lastInboundAt": "2026-12-10T12:00:00.000Z",
+          "lastOutboundAt": "2026-12-19T10:00:00.000Z"
+        },
+        "projectChat": {
+          "lastInboundAt": "2026-12-17T08:00:00.000Z",
+          "lastOutboundAt": "2026-12-16T08:00:00.000Z"
+        },
+        "texts": {
+          "lastInboundAt": "2026-11-30T08:00:00.000Z",
+          "lastOutboundAt": "2026-12-03T08:00:00.000Z"
+        },
+        "meetings": {
+          "lastHeldAt": "2026-12-08T16:00:00.000Z",
+          "nextScheduledAt": "2026-12-22T16:00:00.000Z"
+        }
+      },
+      "unavailable": []
+    },
+    "deals": [
+      {
+        "id": "deal_bakery",
+        "title": "Bright Bakery: Growth plan",
+        "stage": {
+          "id": "stage_won",
+          "name": "Closed Won",
+          "won": true,
+          "lost": false
+        },
+        "valueCents": 0,
+        "recurringValueCents": 14900,
+        "setupFeeCents": 2500,
+        "setupFeeLabel": "Domain registration",
+        "expectedCloseOn": "2026-01-31",
+        "closedAt": "2026-01-05T11:00:00.000Z",
+        "createdAt": "2025-12-20T11:00:00.000Z"
+      }
+    ]
+  },
+  "asOf": "2026-12-20T15:00:00.000Z"
+}
