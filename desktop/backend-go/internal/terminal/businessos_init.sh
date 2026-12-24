@@ -15,6 +15,16 @@ C_BLUE='\033[1;34m'
 C_WHITE='\033[1;37m'
 C_GRAY='\033[0;90m'
 
+# _osa_json_escape prints its argument escaped for use inside a JSON string.
+# What a person types goes into the body of a request, so it must not be able
+# to close the string and add fields of its own (red-team CRIT-7): control
+# characters become spaces, then backslashes and double quotes are escaped.
+# Plain tr and sed only, so it behaves the same in bash and zsh, on Linux and
+# on a Mac.
+_osa_json_escape() {
+  printf '%s' "$1" | tr '\001-\037' '[ *]' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'
+}
+
 # OSA CLI - 21-Agent Orchestration System
 osa() {
   # Detect if running in container
@@ -89,7 +99,7 @@ osa() {
         # Call the chat endpoint for conversations
         local response=$(curl -s "$OSA_API/api/chat" \
           -H "Content-Type: application/json" \
-          -d "{\"message\":\"$user_input\",\"context\":{\"user_id\":\"$USER_ID\",\"platform\":\"businessos\"}}" 2>&1)
+          -d "{\"message\":\"$(_osa_json_escape "$user_input")\",\"context\":{\"user_id\":\"$(_osa_json_escape "$USER_ID")\",\"platform\":\"businessos\"}}" 2>&1)
 
         # Check if successful and display response
         if echo "$response" | grep -q '"success":true'; then
@@ -149,7 +159,7 @@ osa() {
       # Call the orchestrator directly
       local response=$(curl -s "$OSA_API/api/orchestrate" \
         -H "Content-Type: application/json" \
-        -d "{\"prompt\":\"$description\",\"context\":{\"user_id\":\"$USER_ID\",\"platform\":\"businessos\"}}" 2>&1)
+        -d "{\"prompt\":\"$(_osa_json_escape "$description")\",\"context\":{\"user_id\":\"$(_osa_json_escape "$USER_ID")\",\"platform\":\"businessos\"}}" 2>&1)
 
       # Check if successful
       if echo "$response" | grep -q '"success":true'; then
@@ -185,6 +195,14 @@ osa() {
         printf "${C_YELLOW}Usage:${C_RESET} osa status ${C_DIM}<app-id>${C_RESET}\n"
         return 1
       fi
+
+      # The id goes into a URL path: letters, digits, dash and underscore only.
+      case "$2" in
+        *[!A-Za-z0-9_-]*)
+          printf "${C_RED}ERROR${C_RESET} That is not an app id\n"
+          return 1
+          ;;
+      esac
 
       printf "${C_CYAN}Status:${C_RESET} %s\n" "$2"
       printf "${C_DIM}────────────────────────────────────${C_RESET}\n"
