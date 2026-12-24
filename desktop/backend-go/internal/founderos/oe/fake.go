@@ -443,9 +443,31 @@ func (f *Fake) routes() {
 			node = "inbox"
 		}
 		f.mu.Lock()
-		f.seq++
-		id := fmt.Sprintf("sig_%04d", f.seq)
-		f.docs[ws] = append(f.docs[ws], fakeDoc{ID: id, Title: title, Text: text, URI: "optimal://" + ws + "/" + node + "/signals/" + id, Node: node, Genre: "note", At: time.Now().UTC()})
+		// Like OE's Intake: a source_id gives the document a stable id in its
+		// workspace, and the same one again replaces the document (its text,
+		// title and node), so search finds the new text once and the old text
+		// no more. Without one, every ingest is a new document.
+		sourceID, _ := body["source_id"].(string)
+		var id string
+		if sourceID != "" {
+			id = SourceContextID(ws, sourceID)
+		} else {
+			f.seq++
+			id = fmt.Sprintf("sig_%04d", f.seq)
+		}
+		doc := fakeDoc{ID: id, Title: title, Text: text, URI: "optimal://" + ws + "/" + node + "/signals/" + id, Node: node, Genre: "note", At: time.Now().UTC()}
+		replaced := false
+		if sourceID != "" {
+			for i := range f.docs[ws] {
+				if f.docs[ws][i].ID == id {
+					f.docs[ws][i], replaced = doc, true
+					break
+				}
+			}
+		}
+		if !replaced {
+			f.docs[ws] = append(f.docs[ws], doc)
+		}
 		f.mu.Unlock()
 		jsonOut(w, 201, IngestResult{OK: true, SignalID: id, Genre: "note", Type: "signal"})
 	}))

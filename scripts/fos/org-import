@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# org-import: build departments, agents and skills from an org file. See
+# org-import.mjs and docs/founderos/SETUP.md ("Import an org map").
+exec node "$(dirname "${BASH_SOURCE[0]}")/org-import.mjs" "$@"

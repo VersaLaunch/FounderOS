@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# brain-sync: send the vault notes a config includes to the brain. See
+# brain-sync.mjs and docs/founderos/SETUP.md ("Sync an Obsidian vault into the brain").
+exec node "$(dirname "${BASH_SOURCE[0]}")/brain-sync.mjs" "$@"

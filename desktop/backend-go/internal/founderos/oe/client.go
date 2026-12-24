@@ -31,7 +31,9 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -153,7 +155,10 @@ type RagEvent struct {
 	Data  json.RawMessage `json:"data"`
 }
 
-// IngestInput is POST /api/ingest.
+// IngestInput is POST /api/ingest. SourceID, when set, is the document's
+// stable id in its source: the engine derives the document's id from it and
+// the workspace (SourceContextID), so the same SourceID ingested again into
+// the same workspace replaces the document instead of adding another.
 type IngestInput struct {
 	Text       string `json:"text"`
 	Title      string `json:"title,omitempty"`
@@ -161,6 +166,15 @@ type IngestInput struct {
 	Node       string `json:"node,omitempty"`
 	SourceID   string `json:"source_id,omitempty"`
 	OccurredAt string `json:"occurred_at,omitempty"`
+}
+
+// SourceContextID is the id the engine gives a document ingested into
+// workspace ws with sourceID (optimal-engine Intake.context_id_for_source):
+// the first 32 hex characters of SHA-256 of ws, a NUL byte and sourceID. It
+// is the signal_id /api/ingest answers for that document, every time.
+func SourceContextID(ws, sourceID string) string {
+	sum := sha256.Sum256([]byte(ws + "\x00" + sourceID))
+	return hex.EncodeToString(sum[:])[:32]
 }
 
 // IngestResult is the ingest response.
