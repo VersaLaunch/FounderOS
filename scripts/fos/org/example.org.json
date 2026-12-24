@@ -1,0 +1,38 @@
+{
+  "format": "founderos-org/1",
+  "organization": "Example Co",
+  "families": [
+    { "id": "house", "name": "House rules", "description": "Given to every agent.", "domain": "Example Co", "group": "House rules" },
+    { "id": "sales", "name": "Sales", "description": "Finding and closing.", "domain": "Example Co", "group": "Sales" }
+  ],
+  "skills": [
+    { "id": "house-writing", "name": "House writing", "description": "Plain and blunt. No filler.", "family": "house", "source": "brain" },
+    { "id": "call-script", "name": "Call script", "description": "The opening, the hook, and the ask for a meeting.", "family": "sales", "source": "portal" },
+    { "id": "ideal-client", "name": "Ideal client", "description": "Who is worth a call, and who to skip.", "family": "sales", "source": "new" },
+    { "id": "first-reply", "name": "First reply", "description": "Answer within the hour with \"one\" question.", "family": "sales", "source": "new" }
+  ],
+  "every_agent_skills": ["house-writing"],
+  "departments": [
+    {
+      "id": "sales",
+      "name": "Sales",
+      "tagline": "Finding and closing local businesses.",
+      "agents": [
+        { "name": "Sales Lead", "tier": "lead", "model": "standard", "reach": "today", "needs": "", "when": "Weekday mornings", "job": "Owns the pipeline. Each morning: who to call.", "needs_yes": false, "skills": ["call-script"] },
+        { "name": "Prospector", "tier": "specialist", "model": "standard", "reach": "today", "needs": "", "when": "Weekday mornings", "job": "Builds a call sheet of twenty businesses.", "needs_yes": false, "skills": ["ideal-client"], "web_search": true,
+          "schedule": { "cron": "0 8 * * 1-5", "timezone": "America/Chicago", "prompt": "Build today's call sheet." } },
+        { "name": "Lead Qualifier", "tier": "worker", "model": "light", "reach": "window", "needs": "the Portal's leads", "when": "As leads arrive", "job": "Grades every inbound lead and drafts the first reply.", "needs_yes": true, "skills": ["ideal-client", "first-reply"] }
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Support",
+      "tagline": "Tickets answered in time.",
+      "colour": "chart-4",
+      "agents": [
+        { "name": "Support Lead", "role": "Sorts every ticket", "tier": "lead", "model": "deep", "reach": "today", "needs": "", "when": "Hourly", "job": "Sorts every ticket into bug, change or quote.", "needs_yes": false, "skills": [] },
+        { "name": "Site Fixer", "tier": "worker", "model": "standard", "reach": "mac", "needs": "the client's repo", "when": "By task", "job": "Fixes a client's site in its repo.", "needs_yes": false, "skills": ["first-reply"] }
+      ]
+    }
+  ]
+}

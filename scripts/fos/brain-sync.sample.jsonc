@@ -1,0 +1,67 @@
+// brain-sync config: which notes of an Obsidian vault the FounderOS brain gets.
+//
+// This file is where you decide what your agents may read. Every agent that
+// searches the brain can read whatever is sent, so nothing is sent unless an
+// "include" pattern matches it, and an "exclude" pattern always wins. Start
+// small: a few project folders, then a dry run to see the list.
+//
+// Copy this file somewhere outside the vault, set "vault" and "state", then:
+//   node scripts/fos/brain-sync.mjs --config <this file>           dry run: lists, sends nothing
+//   node scripts/fos/brain-sync.mjs --config <this file> --apply   sends
+//
+// The folder names below are examples. Change them to your vault's.
+{
+  // The vault: the folder that holds .obsidian. "~" is your home folder; a
+  // relative path is read from this file's folder.
+  "vault": "~/Desktop/Versa Launch Brain",
+
+  // Where the sync records what it sent: each note's path and a hash of its
+  // text, so the next run sends only new and changed notes and a stopped run
+  // can carry on. It must be outside the vault. One state file per workspace.
+  "state": "~/.founderos/brain-sync/versa-launch-brain.json",
+
+  // Optional: the start of every note's source id. A note goes to the brain
+  // as "<source_prefix>/<its path in the vault>", and the brain keeps one
+  // entry per source id, so an edited note replaces its earlier version. The
+  // default is "obsidian:" and the vault folder's name. When you sync the same
+  // vault from two machines (a Mac and a PC with Obsidian Sync), set the same
+  // value in both configs, so each note is one entry whichever machine sent
+  // it. Keep it once notes are sent: the state file refuses another one.
+  "source_prefix": "obsidian:Versa Launch Brain",
+
+  // Patterns match a note's path from the top of the vault, with / between
+  // folders, ignoring case. * is any run of characters inside one name, ** is
+  // any number of folders, ? is one character. A pattern that names a folder
+  // covers everything inside it.
+  "include": [
+    "03 Projects/Command Center",
+    "03 Projects/Versa Launch",
+    "03 Projects/Site Kit"
+  ],
+
+  // Applied after include, and it always wins. Journals, personal notes and
+  // legal notes stay out of the brain. Whatever the patterns say, these are
+  // never sent: the .obsidian, .git, .claude and .trash folders, anything that
+  // is not markdown, anything over 1 MB, and symlinks.
+  "exclude": [
+    "**/Journal",
+    "**/Daily Notes",
+    "**/Personal",
+    "**/Legal",
+    "**/*private*"
+  ],
+
+  // Optional: file notes under a brain node. "node" is an OptimalEngine node
+  // slug (Brain lists them); "department" is a FounderOS department (its slug
+  // or name), sent to the node Brain maps it to. A note whose department has
+  // no node is not sent. The first rule that matches wins; a note no rule
+  // matches is filed by the engine itself.
+  "nodes": [
+    { "match": "03 Projects/Command Center", "department": "product-and-engineering" },
+    { "match": "03 Projects/Site Kit", "department": "web-delivery" }
+  ],
+
+  // Milliseconds to wait between two notes. The server's rate limit answers
+  // 429 past it, and the sync then waits as long as the server asks.
+  "pace_ms": 500
+}

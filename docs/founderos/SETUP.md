@@ -2,7 +2,7 @@
 
 How to install, run, configure, test, package and maintain FounderOS 2.0 on a Mac. Written 2026-11-23 (SPEC X34) from the scripts, `BUILD-LOG.md`, `BLOCKERS.md` and the module specs. Commands and defaults were checked against the scripts and code that run them. Where something is planned but not built, this file says so.
 
-Sections: [Prerequisites](#prerequisites) · [First run](#first-run) · [Environment variables](#environment-variables) · [Fakes and live mode](#fakes-and-live-mode) · [Services](#services) · [Tests and gates](#tests-and-gates) · [Desktop app](#desktop-app) · [Component library](#component-library) · [Upstream](#upstream) · [Troubleshooting](#troubleshooting)
+Sections: [Prerequisites](#prerequisites) · [First run](#first-run) · [Environment variables](#environment-variables) · [Fakes and live mode](#fakes-and-live-mode) · [Services](#services) · [Tests and gates](#tests-and-gates) · [Desktop app](#desktop-app) · [Component library](#component-library) · [Upstream](#upstream) · [Import tools](#import-tools) · [Troubleshooting](#troubleshooting)
 
 ## State of the build on 2026-11-23
 
@@ -765,6 +765,129 @@ npx shadcn@latest add /Users/brodyglanville/projects/glassmorphic-components-fou
   - The licence grants no right to BusinessOS's or MIOSA's names or marks beyond describing where the code came from.
   - Open on 2026-11-23: `NOTICE` says changed files are listed in `docs/founderos/CHANGES.md`, which doesn't exist; and the packaged app doesn't include `LICENSE` or `NOTICE` (Forge's `extraResource` lists only `bin`, `engine`, `icons` and migrations). Fix both before handing the app to anyone.
 - Commits keep the session's attribution trailer (SPEC Q9); CONTRIBUTING's ban on agent co-author lines applies only to PRs sent upstream.
+
+## Import tools
+
+Two scripts fill a workspace from files you already have: `org-import` builds departments, agents and skills from one JSON file, and `brain-sync` sends the notes of an Obsidian vault to the brain. Both are clients of the API (`brain-sync` uses the optional `source_id` of `POST /api/v1/fos/brain/ingest/text`, added for it; nothing else on the server is theirs), both sign in the way the web app does, and neither changes anything until you pass `--apply`. They need Node 22 or newer and nothing else (no npm install). Their tests: `node --test scripts/fos/lib/fos-client.test.mjs scripts/fos/org-import.test.mjs scripts/fos/brain-sync.test.mjs` (nothing outside this machine and no database: a fake API in `scripts/fos/testdata/import-tools/` plays the contract's shapes, in process or on a loopback port).
+
+### Signing in from a script
+
+- **On this machine, no password.** With `FOS_SIGN_IN` unset (the default), a script on the same machine signs in as the install's owner through `POST /api/v1/auth/local`, as the web app on 127.0.0.1 does. Use the default `--url http://127.0.0.1:8801`, or `localhost`.
+- **With a password**, for another address or an install with `FOS_SIGN_IN=1`: put `FOS_EMAIL` and `FOS_PASSWORD` in the environment, and `FOS_MFA_CODE` (a fresh 6-digit code, or a recovery code) when the account uses two-step sign-in. They are read from the environment only, never from arguments, and never printed. An owner or admin must have two-step sign-in set up first, or every workspace route answers 403 `mfa_required`.
+- `--sign-in auto|local|password` picks the way. `auto` (the default) signs in locally when the install skips sign-in for this machine and `FOS_EMAIL` is unset, and with the password otherwise.
+- Plain `http://` is refused for anything but 127.0.0.1, localhost and ::1: use `https://` for another address. Redirects are not followed.
+- `--workspace <id, slug or name>` picks the workspace. An account with one workspace needs none; with more, the script lists them and stops.
+- Roles: creating departments needs admin, agents, skills and links need manager, and the brain needs member. The local owner has all of them.
+- `FOS_URL` in the environment stands in for `--url`.
+
+### Import an org map (org-import)
+
+`org-import` reads one file in the `founderos-org/1` format and makes FounderOS match it. The Versa Launch map is `scripts/fos/org/versa-launch.org.json` (14 departments, 84 agents, 143 skills); `scripts/fos/org/example.org.json` is a small one the tests use.
+
+```sh
+node scripts/fos/org-import.mjs scripts/fos/org/versa-launch.org.json --validate   # the file only; no server
+node scripts/fos/org-import.mjs scripts/fos/org/versa-launch.org.json              # the plan; changes nothing
+node scripts/fos/org-import.mjs scripts/fos/org/versa-launch.org.json --apply      # makes the plan's changes
+node scripts/fos/org-import.mjs scripts/fos/org/versa-launch.org.json              # again: "Nothing to change"
+```
+
+`bash scripts/fos/org-import <args>` runs the same. The plan prints a table (create, update, already right) for departments, skills, agents, web search grants, skill links and schedules, then every change, then notes on what it leaves alone. Exit 0 when the plan or the apply went through, 1 on a failed request or a problem in the plan, 2 on a bad file or flag.
+
+The Versa file is made from the org map's data file (`window.ORG = {...}`) by a converter, so edit the map and convert again rather than editing the JSON by hand:
+
+```sh
+node scripts/fos/org-map-to-json.mjs <path to versa-org-data.js> --organization "Versa Launch" \
+  --web-search "Prospector,Deal Desk,Market Scout" --out scripts/fos/org/versa-launch.org.json
+```
+
+It runs the map file in a fresh VM context with only a `window` object, so run it only on a map file you trust. Each agent's role becomes the first sentence of its job; only the agents `--web-search` names get web search.
+
+**What it makes, and how a later run matches it:**
+
+| In the file | In FounderOS | Matched by | On a later run |
+|---|---|---|---|
+| a department | a department with its tagline, and a colour (`chart-1` to `chart-5` in turn, unless the file gives one) | its slug, made from the name | the name, the tagline and a colour the file gives are updated |
+| a skill | a draft skill in its family's Domain and Group, with a starter SKILL.md: the skill's name, what it holds, its family, where its content comes from (In your brain, In the Portal, or To write) and a line saying the playbook is still to be written | its slug (the skill's `id`) | the description and placement are updated. The body is written only while it is still the empty draft, so a playbook written in FounderOS is never overwritten |
+| an agent | name, role, department, tier, model role (deep to `deep`, standard to `agent`, light to `cheap`), reports-to its department's lead, the job as its charter, and instructions written from its job, when it runs, what it needs (reach and needs) and whether its work waits for the owner's yes | its slug, made from the name | every one of those fields is updated to match |
+| `"web_search": true` | `agents_web_search` on top of the API's default tools (`PUT /agents/{id}/tools`) | the grant | added once, never removed |
+| the agent's `skills`, plus `every_agent_skills` | skill links, following the current version | the link | missing links are added |
+| `"schedule": {cron, timezone, prompt}` | a schedule | the same cron, time zone and prompt | made once |
+
+What it never does: remove anything (a grant, a link or a schedule made in FounderOS stays, and the plan names the ones the file does not list); make a schedule from the "when" text (the Versa file gives no cron, so it makes no schedule, and "Weekday mornings" stays in the instructions); touch a built-in agent (the Conductor, Studio, Content Lab) or an archived agent or skill; make anything twice. A second run on an unchanged file plans zero changes.
+
+**A failed request.** It stops at the first request that fails and prints what was done, what failed (with the API's own message and ref) and what was not tried. Fix the cause and run the same command again: what was done is matched, not made twice, and the rest is finished. A create that got no answer is sent again with the same Idempotency-Key, so the server answers with its first result instead of making it twice.
+
+**Pace.** `--pace-ms` (default 60, about 16 requests a second). The server allows 20 a second per address, with a burst of 40, and the web app on the same machine shares that; a 429 waits as long as its Retry-After asks. The Versa map on an empty workspace is about 830 requests, so under a minute; a later plan reads about 95.
+
+**The file** (`founderos-org/1`). Unknown fields are refused, so a misspelt one is caught; every problem is listed with the name of what it is in, before anything is sent.
+
+| Field | What it holds | Limit |
+|---|---|---|
+| `format` | `"founderos-org/1"` | |
+| `organization` | the company's name, used in the instructions and as the default skill Domain | 1 to 80 |
+| `families[]` | `id`, `name`, `description`, `domain` (default the organization), `group` (default the name) | Domain and Group 1 to 60, no `/` |
+| `skills[]` | `id` (the skill's slug: lowercase letters and digits joined by single dashes), `name` (the playbook's heading), `description` (what it holds), `family`, `source` (`brain`, `portal` or `new`) | id at most 60; name at most 120; description 1 to 1,024 |
+| `every_agent_skills` | skill ids every agent carries | |
+| `departments[]` | `id` (the file's own key), `name`, `tagline`, `colour` (optional), `slug` (optional, to match a department renamed in FounderOS), `agents` | at most 24 in a workspace; name 1 to 80; tagline at most 200 |
+| `agents[]` | `name`, `tier` (`lead`, `specialist` or `worker`; one lead per department), `model` (`deep`, `standard` or `light`), `reach` (`today`, `mac` or `window`), `needs` (the repo or the connection; required for `mac` and `window`), `when`, `job`, `needs_yes` (true when its work goes to a client or the public), `skills` | name 1 to 80, unique by its slug; job 1 to 2,000; when at most 200; needs at most 500; skills, with every_agent_skills, at most 50 (the most an agent's prompt lists) |
+| agent, optional | `slug`, `role` (default "Lead of Sales" and the like), `web_search`, `reports_to` (another agent's name or slug; default the department's lead, and a lead's is left as it is), `schedule` (`cron` of 5 fields, `timezone` an IANA zone, `prompt`, `enabled`) | slug at most 60; role at most 120; prompt 1 to 4,000 |
+
+The written instructions are checked against the API's 20,000 characters, and the starter SKILL.md against 200 KB.
+
+**What it can't do:**
+- Put a `mac` agent on the This Mac runner: that needs a harness preset chosen in the app, so the agent stays on the native runner and its instructions say what it needs.
+- Give a `window` agent its window: FounderOS has no read connection for those yet, and the instructions tell the agent to say so rather than guess.
+- Remove or rename what the file no longer lists, or change a department's slug (FounderOS never changes one). Do those in FounderOS.
+- Write the playbooks. Each starter says where its content is.
+
+### Sync an Obsidian vault into the brain (brain-sync)
+
+`brain-sync` walks a vault and sends each note a config file includes to the brain, one at a time. The config is where you decide what your agents may read: every agent that searches the brain can read what is sent, so nothing goes unless an `include` pattern matches it, and an `exclude` pattern always wins.
+
+```sh
+cp scripts/fos/brain-sync.sample.jsonc ~/.founderos/brain-sync.jsonc      # then set vault, state and include
+node scripts/fos/brain-sync.mjs --config ~/.founderos/brain-sync.jsonc                # dry run: lists, sends nothing
+node scripts/fos/brain-sync.mjs --config ~/.founderos/brain-sync.jsonc --apply --limit 20   # a small first batch
+node scripts/fos/brain-sync.mjs --config ~/.founderos/brain-sync.jsonc --apply        # the rest, and later what changed
+```
+
+`bash scripts/fos/brain-sync <args>` runs the same. The dry run contacts no server and writes nothing: it lists the source ids it uses, each note it would send (new, changed or renamed, with its size and node), how many are unchanged, every skipped file with its reason, and the notes still in the brain. `--apply` signs in, checks that Brain reads Live, and sends. `--pace-ms` overrides the config's `pace_ms`. Exit 0 when everything went, 1 when the run stopped or a note failed, 2 on a bad config or flag.
+
+**The config** (JSON; comments and trailing commas are fine; `scripts/fos/brain-sync.sample.jsonc` explains each setting):
+
+| Setting | What it is |
+|---|---|
+| `vault` | the vault's folder. `~` is your home folder; a relative path is read from the config's folder |
+| `state` | where the sync records what it sent. Required, and refused inside the vault |
+| `source_prefix` | the start of every note's source id; default `obsidian:` and the vault folder's name. At most 1,022 characters, no control characters. Set the same one on every machine that syncs the vault |
+| `include` | patterns of notes to send. Required and not empty |
+| `exclude` | patterns never to send, even when included |
+| `nodes` | optional rules `{match, node}` or `{match, department}`; the first match files the note |
+| `pace_ms` | the wait between two notes, default 500 |
+
+Patterns match a note's path from the top of the vault, with `/` between folders and case ignored: `*` is any run of characters inside one name, `**` any number of folders, `?` one character, and a pattern that names a folder covers everything inside it (`03 Projects/Offer`, `**/Journal`). Whatever the patterns say, these are never sent and the dry run says why: the `.obsidian`, `.git`, `.claude` and `.trash` folders, anything that is not markdown (`.md`, `.markdown`), anything over the size limit, a file that is not UTF-8, an empty note, and symlinks (never followed).
+
+**What the brain does with a note** (read from `brain/ingest.go` and the bundled engine's `pipeline/intake.ex`, `intake/address.ex`, `intake/writer.ex`, `store/postgres.ex` and the search route in `api/router.ex`):
+- Each note goes to `POST /api/v1/fos/brain/ingest/text` as written, front matter and wikilinks included, with its vault path without the extension as its title (at most 300 characters; a longer one keeps its end).
+- The limit is 1 MB of text (1,048,576 bytes of UTF-8, as the server counts). A note at the limit is sent; a bigger one is listed and not sent: split it to send it.
+- **Each note has a source id**: `source_prefix`, a `/`, and its path from the top of the vault, with `/` between folders and Unicode NFC (a Mac can hand back a name in NFD), so the same note has the same id on a Mac and on Windows. Case is kept. The server takes 1 to 1,024 characters with no control characters; a note whose id would be longer is listed with the reason and not sent (shorten the path or the prefix).
+- **An edited note replaces its earlier version.** FounderOS sends the id to the engine as `text:<source_id>` (so it never matches a file upload, a web page, a skill or a Studio document), and the engine names the document after its workspace and that id: the first 32 hex characters of SHA-256 of both. Sent again, the note is the same document: the engine deletes its row and writes the new one (text, title, node, summaries, entities), keeps the file's name and rewrites it in place while the note stays in the same node, and rewrites its copies in other nodes in place. Search answers one hit per document, copies included. The sync sends a note again only when its text changed, and its output says it replaces the version sent before.
+- **What an edit can leave behind** (read from the engine's code; this machine has no engine to try it on):
+  - a copy filed under another node. The engine routes a note's copies by its content, so an edit can send them elsewhere; a copy in a node the new version no longer goes to keeps the old text. Search still shows the note once, but that hit can be the old copy when the old text fits the query better. A `nodes` rule fixes the note's own node, not where its copies go.
+  - with no `nodes` rule, an edit that makes the engine file the note under another node moves its entry there; the old file stays on disk with no entry (only the engine's full reindex, which FounderOS never runs, would read it again), and the copies of the old version can stay as above, since the new copies are named after the new file.
+  - the engine's record of each version (its source package, and a claim to review while claim extraction is on): Brain's count of claims to review grows with each edit. Neither is a search hit.
+  - pieces of the old text past the new text's length, kept for ranking: they only rank the same document and never make a second hit.
+- **No FounderOS route removes a document from the brain.** A renamed or moved note has a new path, so a new source id and a new entry: the sync sends it, and the old path stays in the brain. A note deleted in the vault, or excluded later, stays the same way. The sync keeps their records and lists them as still in the brain on every run; it never says a note was removed.
+- **One vault from two machines** (Obsidian Sync on a Mac and a PC): set the same `source_prefix` in both configs, because the default comes from the vault folder's name, which can differ. Each note is then one entry, whichever machine sent it last. Each machine keeps its own state file, so each machine's first run sends every note once; with the same ids that replaces, it does not double.
+- Each send carries an Idempotency-Key made from the workspace and the exact request, so for 24 hours a repeat is answered with the first result instead of reaching the engine again. That covers a run stopped after the server took a note and before the state file recorded it.
+- A failed send (502, with the engine's own error) leaves a failed row in Brain's ingest log. Retry there sends it with the same source id (FounderOS keeps the id beside the stored text), so it replaces the same document. The sync does not record the note, so its next run sends it again (a new row in the log, the same document in the brain). Three failures in a row stop the run. Nothing is sent while Brain reads Not set up, Down or Snapshot.
+- Each send is its own row in Brain's ingest log: the log lists sends, not documents.
+- Filing: the route takes a `node`, an OptimalEngine node slug, not a department. A `department` rule (its slug or name) is turned into the node Brain maps that department to (Brain, mapping); a note whose department has no node is skipped, not sent to the engine's inbox. A note no rule matches is filed by the engine.
+- A 429 is honoured: the sync waits as long as Retry-After asks, then sends the same request again.
+
+**The state file** (format `founderos-brain-sync/2`) holds, per note sent: its path in the vault, the SHA-256 of its bytes, its size, title, source id and node, when it was sent, the ingest's id and status, and the engine's id for the document (`oe_signal_id`, the same on every send of the note). It also holds the `source_prefix` every note was sent with: a config with another one is refused (exit 2, dry run included), since its notes would be second entries beside the first. It is written after each note (to a temporary file, then renamed), so a stopped run, Ctrl-C included, carries on where it stopped. One state file belongs to one workspace: another workspace's is refused. A state file from the earlier brain-sync (format `/1`, notes sent without a source id) is refused too: point `state` at a new file, and the copies sent before stay in the brain beside the new ones. Deleting the state file makes the next run send every note again; each replaces its own document, so nothing is doubled, but the old paths it recorded are no longer listed as still in the brain.
+
+**What it can't do:** remove a document from the brain (no route does that), so a renamed, moved or deleted note's old entry stays; send attachments, canvases or anything that is not markdown; follow symlinks; watch the vault (run it again, by hand or from a scheduled job, to send what changed).
 
 ## Troubleshooting
 

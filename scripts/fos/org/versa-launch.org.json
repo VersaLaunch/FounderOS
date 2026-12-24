@@ -1,0 +1,2646 @@
+{
+  "format": "founderos-org/1",
+  "organization": "Versa Launch",
+  "families": [
+    {
+      "id": "house",
+      "name": "House rules",
+      "description": "Given to every agent.",
+      "domain": "Versa Launch",
+      "group": "House rules"
+    },
+    {
+      "id": "offer",
+      "name": "Offer and pricing",
+      "description": "What is sold, for how much, and where the fences are.",
+      "domain": "Versa Launch",
+      "group": "Offer and pricing"
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "description": "Finding, calling, meeting and closing.",
+      "domain": "Versa Launch",
+      "group": "Sales"
+    },
+    {
+      "id": "mkt",
+      "name": "Marketing and content",
+      "description": "Versa's own voice, reels, site and proof.",
+      "domain": "Versa Launch",
+      "group": "Marketing and content"
+    },
+    {
+      "id": "care",
+      "name": "Client care",
+      "description": "Onboarding, follow-up, support and keeping clients.",
+      "domain": "Versa Launch",
+      "group": "Client care"
+    },
+    {
+      "id": "build",
+      "name": "Site delivery",
+      "description": "Design, build, launch and checks.",
+      "domain": "Versa Launch",
+      "group": "Site delivery"
+    },
+    {
+      "id": "seo",
+      "name": "Search and Google",
+      "description": "SEO plans, posts, reviews and citations.",
+      "domain": "Versa Launch",
+      "group": "Search and Google"
+    },
+    {
+      "id": "voice",
+      "name": "AI receptionist",
+      "description": "Scripts, calls, numbers and booking.",
+      "domain": "Versa Launch",
+      "group": "AI receptionist"
+    },
+    {
+      "id": "shop",
+      "name": "Commerce and platforms",
+      "description": "Stores, payments and custom platforms.",
+      "domain": "Versa Launch",
+      "group": "Commerce and platforms"
+    },
+    {
+      "id": "eng",
+      "name": "Engineering",
+      "description": "The Portal, the apps, Uplink and the agent tools.",
+      "domain": "Versa Launch",
+      "group": "Engineering"
+    },
+    {
+      "id": "plat",
+      "name": "Platform and security",
+      "description": "Hosting, domains, backups, keys and incidents.",
+      "domain": "Versa Launch",
+      "group": "Platform and security"
+    },
+    {
+      "id": "fin",
+      "name": "Finance",
+      "description": "The roster, billing, costs and filings.",
+      "domain": "Versa Launch",
+      "group": "Finance"
+    },
+    {
+      "id": "legal",
+      "name": "Legal and compliance",
+      "description": "Agreements, consent and outreach rules.",
+      "domain": "Versa Launch",
+      "group": "Legal and compliance"
+    },
+    {
+      "id": "events",
+      "name": "Events and production",
+      "description": "Versa-hosted events as a sales channel.",
+      "domain": "Versa Launch",
+      "group": "Events and production"
+    }
+  ],
+  "skills": [
+    {
+      "id": "house-writing",
+      "name": "House writing",
+      "description": "Plain and blunt. No long dashes, no emoji, no filler.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "never-tabletop",
+      "name": "Never tabletop",
+      "description": "Nothing is left for later without a named place and a gate.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "brain-conventions",
+      "name": "Brain conventions",
+      "description": "Where a note goes, the (C) mark, and which notes are yours alone to rewrite.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "decision-log",
+      "name": "Decision log",
+      "description": "A decision is locked only when it is written down with a date. Every note that depends on it is updated the same day.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "weekly-review",
+      "name": "Weekly review",
+      "description": "What worked, what did not, what is being sat on, what has a deadline.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "goals-and-direction",
+      "name": "Goals and direction",
+      "description": "The north star, the MRR steps, and the blockers named so they cannot be forgotten.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "gates",
+      "name": "Gates",
+      "description": "Tooling waits until the thing it serves has shipped. One gate per project, written down.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "competitor-teardown",
+      "name": "Competitor teardown",
+      "description": "How to take a rival's public offer apart: price, terms, human time, what they cannot do.",
+      "family": "house",
+      "source": "brain"
+    },
+    {
+      "id": "offer-sheet",
+      "name": "Offer sheet",
+      "description": "Plans, prices, hours, response times, add-ons, and what is not sold.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "scope-policy",
+      "name": "Scope rule",
+      "description": "If it breaks, it is free. If it helps every client, it is on the roadmap. If it is just for you, it is a quote, paid first. Never an hourly number.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "ownership-answer",
+      "name": "Ownership and buyout answer",
+      "description": "What a client owns, what a buyout is, and what stops when they leave.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "rent-to-own-ban",
+      "name": "No rent-to-own pitch",
+      "description": "Never set the monthly price against a build price. The one comparison that is allowed.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "deal-types",
+      "name": "Deal types",
+      "description": "Subscription, fixed fee, or revenue share with platform ownership, and when each fits.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "deal-review",
+      "name": "Deal review",
+      "description": "Which deals the founder reads before any terms are agreed.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "margin-math",
+      "name": "Margin math",
+      "description": "What a plan funds after commission and costs, and how many hours that buys.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "quote-writing",
+      "name": "Fixed-fee quote",
+      "description": "How to size and word a quote. Paid before the work starts.",
+      "family": "offer",
+      "source": "new"
+    },
+    {
+      "id": "plans-and-addons",
+      "name": "Plans and add-ons in billing",
+      "description": "How a plan, an add-on and what it unlocks are set up in Stripe and the Portal.",
+      "family": "offer",
+      "source": "brain"
+    },
+    {
+      "id": "upsell-map",
+      "name": "Upgrade map",
+      "description": "Which add-on or plan fits which sign of need.",
+      "family": "offer",
+      "source": "new"
+    },
+    {
+      "id": "ideal-client",
+      "name": "Ideal client",
+      "description": "The owner-run local trades worth a call, and who to skip.",
+      "family": "sales",
+      "source": "new"
+    },
+    {
+      "id": "buying-signals",
+      "name": "Buying signals",
+      "description": "No site, a parked site, missed calls, review complaints, a new business, a rival's launch.",
+      "family": "sales",
+      "source": "portal"
+    },
+    {
+      "id": "call-sheet-rules",
+      "name": "Call sheet",
+      "description": "The shape of the morning list: twenty names, one true reason to call each.",
+      "family": "sales",
+      "source": "new"
+    },
+    {
+      "id": "call-script",
+      "name": "Call script",
+      "description": "The opening, the hook, and the ask for a meeting.",
+      "family": "sales",
+      "source": "portal"
+    },
+    {
+      "id": "cold-email",
+      "name": "Cold email",
+      "description": "Short, personal, one ask, from sending domains kept apart from the main one.",
+      "family": "sales",
+      "source": "new"
+    },
+    {
+      "id": "first-reply",
+      "name": "First reply to a lead",
+      "description": "Answer within the hour, ask one question, give a booking link.",
+      "family": "sales",
+      "source": "new"
+    },
+    {
+      "id": "pipeline-stages",
+      "name": "Pipeline stages",
+      "description": "What each stage means and what moves a lead forward or out.",
+      "family": "sales",
+      "source": "portal"
+    },
+    {
+      "id": "objection-answers",
+      "name": "Objection answers",
+      "description": "Price, ownership, contracts and the nephew who builds sites.",
+      "family": "sales",
+      "source": "brain"
+    },
+    {
+      "id": "meeting-recap",
+      "name": "Meeting brief and recap",
+      "description": "Before: who they are and what hurts. After: what was said and the next step with a date.",
+      "family": "sales",
+      "source": "new"
+    },
+    {
+      "id": "demo-build",
+      "name": "Demo site",
+      "description": "A demo built from the prospect's own brand before the meeting.",
+      "family": "sales",
+      "source": "portal"
+    },
+    {
+      "id": "rep-sheet",
+      "name": "Rep sheet",
+      "description": "What a rep may promise, and what always goes to the founder.",
+      "family": "sales",
+      "source": "new"
+    },
+    {
+      "id": "commission-plan",
+      "name": "Commission plan",
+      "description": "What a rep earns, on what, and for how long.",
+      "family": "sales",
+      "source": "brain"
+    },
+    {
+      "id": "sales-accountability",
+      "name": "Sales accountability",
+      "description": "Dials, meetings and follow-ups counted against the week's promise.",
+      "family": "sales",
+      "source": "brain"
+    },
+    {
+      "id": "voice-of-versa",
+      "name": "Versa's voice",
+      "description": "Plain, direct and local. The lines that sell the offer.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "backed-claims",
+      "name": "Only backed claims",
+      "description": "Nothing goes on a page, a reel or a report that cannot be shown.",
+      "family": "mkt",
+      "source": "brain"
+    },
+    {
+      "id": "content-pillars",
+      "name": "Content pillars",
+      "description": "The few themes every reel and post comes from, with their hooks.",
+      "family": "mkt",
+      "source": "brain"
+    },
+    {
+      "id": "reel-brief",
+      "name": "Reel brief",
+      "description": "The two-minute brief: hook, shots, caption, and where the tap leads.",
+      "family": "mkt",
+      "source": "brain"
+    },
+    {
+      "id": "reel-check",
+      "name": "Reel check",
+      "description": "Before posting: true claims, written consent, music that is safe for a business.",
+      "family": "mkt",
+      "source": "brain"
+    },
+    {
+      "id": "seo-blog-post",
+      "name": "SEO blog post",
+      "description": "Structure, length, local intent and links inside the site.",
+      "family": "mkt",
+      "source": "portal"
+    },
+    {
+      "id": "aeo-answers",
+      "name": "Answers for AI search",
+      "description": "Question and answer blocks that an assistant can quote.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "case-study",
+      "name": "Case study",
+      "description": "The problem, what was done, the number, and the client's own words.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "review-request",
+      "name": "Review request",
+      "description": "When to ask and how, in neutral wording.",
+      "family": "mkt",
+      "source": "portal"
+    },
+    {
+      "id": "referral-offer",
+      "name": "Referral ask",
+      "description": "Who to ask, when, and what they get.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "marketing-metrics",
+      "name": "Marketing numbers",
+      "description": "Views, visits, taps, enquiries and booked calls, by where they came from.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "site-copy",
+      "name": "Site copy",
+      "description": "Page copy from discovery notes: services, about, questions.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "voice-capture",
+      "name": "A client's voice",
+      "description": "How to capture the way a client talks about their own business.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "design-brief",
+      "name": "Design brief",
+      "description": "Palette, type, sections, and the photos still needed.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "brand-capture",
+      "name": "Brand capture",
+      "description": "Pull the logo, colours, photos and tone from what the business already has.",
+      "family": "mkt",
+      "source": "new"
+    },
+    {
+      "id": "client-dossier",
+      "name": "Client dossier",
+      "description": "One page per client: owner, plan, promises, site, access, last contact.",
+      "family": "care",
+      "source": "brain"
+    },
+    {
+      "id": "client-health",
+      "name": "Client health score",
+      "description": "The signs of a healthy account and of one at risk.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "churn-signals",
+      "name": "Cancel warning signs",
+      "description": "A failed payment, silence, a complaint, a rival's quote.",
+      "family": "care",
+      "source": "brain"
+    },
+    {
+      "id": "follow-up",
+      "name": "Follow-up",
+      "description": "Every promise gets a dated follow-up, and the draft is ready the same day.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "save-play",
+      "name": "Save conversation",
+      "description": "What to offer, and what never to offer, when a client wants out.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "offboarding",
+      "name": "Offboarding and buyout",
+      "description": "The steps when a client leaves: the export, the buyout price, what switches off.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "onboarding-checklist",
+      "name": "Onboarding checklist",
+      "description": "Agreement, payment, domain, access, kickoff call, first report date.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "sla",
+      "name": "Response times",
+      "description": "Reply and small-change times for each plan, and when the clock starts.",
+      "family": "care",
+      "source": "brain"
+    },
+    {
+      "id": "review-call",
+      "name": "Review call",
+      "description": "The agenda and the numbers for a quarterly or monthly call.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "value-report",
+      "name": "Monthly Value Report",
+      "description": "Its sections, where each number comes from, and the forecast block.",
+      "family": "care",
+      "source": "portal"
+    },
+    {
+      "id": "hours-ledger",
+      "name": "Hours ledger",
+      "description": "How time is logged against a plan's allowance and shown to the client.",
+      "family": "care",
+      "source": "brain"
+    },
+    {
+      "id": "ticket-triage",
+      "name": "Ticket triage",
+      "description": "Bug, included change, roadmap, or quote.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "support-reply",
+      "name": "Support reply",
+      "description": "Tone, structure, and when to hand over to a person.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "portal-howto",
+      "name": "Portal how-to",
+      "description": "How a client does the common things in the Portal and the apps.",
+      "family": "care",
+      "source": "brain"
+    },
+    {
+      "id": "bug-report",
+      "name": "Bug report",
+      "description": "Steps, what was expected, what happened, where, and how often.",
+      "family": "care",
+      "source": "new"
+    },
+    {
+      "id": "uplink-request",
+      "name": "Site change request",
+      "description": "How an ask becomes a request with a preview, an approval and a way back.",
+      "family": "care",
+      "source": "brain"
+    },
+    {
+      "id": "build-stages",
+      "name": "Build stages",
+      "description": "From signed to live: each stage and what ends it.",
+      "family": "build",
+      "source": "new"
+    },
+    {
+      "id": "site-kit",
+      "name": "Site Kit",
+      "description": "One template, a fixed library of sections, and every page's content as data.",
+      "family": "build",
+      "source": "brain"
+    },
+    {
+      "id": "client-repo-card",
+      "name": "Repo card",
+      "description": "For each repo: how to install it, check it and deploy it, and what a passed check proves.",
+      "family": "build",
+      "source": "new"
+    },
+    {
+      "id": "accessibility",
+      "name": "Accessibility checks",
+      "description": "Contrast, labels, keyboard use, alt text.",
+      "family": "build",
+      "source": "new"
+    },
+    {
+      "id": "performance",
+      "name": "Speed checks",
+      "description": "Page weight, images, the scores that matter on a phone.",
+      "family": "build",
+      "source": "new"
+    },
+    {
+      "id": "qa-checklist",
+      "name": "Pre-launch checks",
+      "description": "Every page on phone and desktop: links, forms, spelling, the enquiry path.",
+      "family": "build",
+      "source": "new"
+    },
+    {
+      "id": "launch-checklist",
+      "name": "Launch day",
+      "description": "Domain, certificate, redirects, analytics, the flip, and the way back.",
+      "family": "build",
+      "source": "brain"
+    },
+    {
+      "id": "indexing-checklist",
+      "name": "Search indexing",
+      "description": "Search Console, the sitemap, and asking Google to read the new site.",
+      "family": "build",
+      "source": "brain"
+    },
+    {
+      "id": "domain-policy",
+      "name": "Domains",
+      "description": "Who registers a domain, who owns it, and who renews it.",
+      "family": "build",
+      "source": "brain"
+    },
+    {
+      "id": "dns-email",
+      "name": "DNS and business email",
+      "description": "Records, mailboxes, and the checks that keep mail out of spam.",
+      "family": "build",
+      "source": "new"
+    },
+    {
+      "id": "migration",
+      "name": "Site migration",
+      "description": "Crawl the old site, map every page, and keep its links working.",
+      "family": "build",
+      "source": "new"
+    },
+    {
+      "id": "seo-plan",
+      "name": "SEO plan",
+      "description": "Recommendations that each cite their evidence.",
+      "family": "seo",
+      "source": "portal"
+    },
+    {
+      "id": "seo-outcomes",
+      "name": "SEO outcomes",
+      "description": "Before and after at one and four weeks, graded against the target.",
+      "family": "seo",
+      "source": "portal"
+    },
+    {
+      "id": "seo-audit",
+      "name": "Site SEO audit",
+      "description": "Technical and on-page faults, in order of what they cost.",
+      "family": "seo",
+      "source": "new"
+    },
+    {
+      "id": "keyword-tracking",
+      "name": "Tracked keywords",
+      "description": "Which terms are tracked for a client and why.",
+      "family": "seo",
+      "source": "portal"
+    },
+    {
+      "id": "site-seo-checklist",
+      "name": "On-page checklist",
+      "description": "Titles, descriptions, headings, schema, internal links.",
+      "family": "seo",
+      "source": "new"
+    },
+    {
+      "id": "gbp-review-reply",
+      "name": "Review reply",
+      "description": "How to answer a good review and a bad one.",
+      "family": "seo",
+      "source": "portal"
+    },
+    {
+      "id": "gbp-post",
+      "name": "Google post",
+      "description": "A short post with one offer or one piece of news.",
+      "family": "seo",
+      "source": "portal"
+    },
+    {
+      "id": "citations",
+      "name": "Citations",
+      "description": "The directories that matter, and one name, address and phone across all of them. Citations, not link building.",
+      "family": "seo",
+      "source": "brain"
+    },
+    {
+      "id": "receptionist-setup",
+      "name": "Receptionist setup",
+      "description": "What is needed from a client to switch the receptionist on.",
+      "family": "voice",
+      "source": "new"
+    },
+    {
+      "id": "receptionist-prompt",
+      "name": "Receptionist script",
+      "description": "Hours, services, booking, what never to say, and how it is hardened.",
+      "family": "voice",
+      "source": "brain"
+    },
+    {
+      "id": "call-flows",
+      "name": "Call flows",
+      "description": "Booking, a question, a complaint, a sales call, after hours.",
+      "family": "voice",
+      "source": "new"
+    },
+    {
+      "id": "call-review",
+      "name": "Call review",
+      "description": "How to read a day's calls for missed intents and wrong answers.",
+      "family": "voice",
+      "source": "new"
+    },
+    {
+      "id": "minutes-and-cost",
+      "name": "Minutes and cost",
+      "description": "What a minute costs across the phone line, the voice and the model.",
+      "family": "voice",
+      "source": "new"
+    },
+    {
+      "id": "telephony-setup",
+      "name": "Numbers and routing",
+      "description": "Buying or porting a number, routing, and missed-call text-back.",
+      "family": "voice",
+      "source": "new"
+    },
+    {
+      "id": "texting-registration",
+      "name": "Texting registration",
+      "description": "What a business must register before it may text customers.",
+      "family": "voice",
+      "source": "new"
+    },
+    {
+      "id": "booking-integrations",
+      "name": "Booking links",
+      "description": "How the receptionist books into a reservation system or a calendar.",
+      "family": "voice",
+      "source": "brain"
+    },
+    {
+      "id": "store-ops",
+      "name": "Store operations",
+      "description": "Orders, refunds, stock and the daily checks on a live store.",
+      "family": "shop",
+      "source": "new"
+    },
+    {
+      "id": "store-build",
+      "name": "Store build",
+      "description": "Catalog, checkout, admin, and the patterns already proven on live stores.",
+      "family": "shop",
+      "source": "new"
+    },
+    {
+      "id": "stripe-connect",
+      "name": "Stripe Connect",
+      "description": "Onboarding a client's account, and what the platform is liable for.",
+      "family": "shop",
+      "source": "brain"
+    },
+    {
+      "id": "shipping-labels",
+      "name": "Shipping labels",
+      "description": "Labels, packing slips and rates.",
+      "family": "shop",
+      "source": "new"
+    },
+    {
+      "id": "rev-share",
+      "name": "Revenue share",
+      "description": "How the share is set, counted and changed with notice.",
+      "family": "shop",
+      "source": "brain"
+    },
+    {
+      "id": "id-verification",
+      "name": "Identity check",
+      "description": "Checking a buyer's identity on high-ticket orders to stop chargebacks.",
+      "family": "shop",
+      "source": "brain"
+    },
+    {
+      "id": "chargeback",
+      "name": "Chargeback defence",
+      "description": "The evidence to keep and how to answer a dispute.",
+      "family": "shop",
+      "source": "new"
+    },
+    {
+      "id": "marketplace-sync",
+      "name": "Marketplace sync",
+      "description": "Keeping stock level between a store, a marketplace and a point of sale.",
+      "family": "shop",
+      "source": "brain"
+    },
+    {
+      "id": "restricted-industry",
+      "name": "Restricted trades",
+      "description": "Trades a payment processor limits, and what must never be connected.",
+      "family": "shop",
+      "source": "brain"
+    },
+    {
+      "id": "architecture-tracking",
+      "name": "Architecture notes",
+      "description": "Read the diagram before structural work. Update it after.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "tech-debt",
+      "name": "Tech debt log",
+      "description": "Write a debt down the moment it is seen.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "roadmap-rule",
+      "name": "Roadmap rule",
+      "description": "No promised dates, and no priority by how often it is asked for.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "portal-card",
+      "name": "Portal card",
+      "description": "How the Portal is laid out, checked and deployed.",
+      "family": "eng",
+      "source": "new"
+    },
+    {
+      "id": "deploy-care",
+      "name": "Deploy with care",
+      "description": "A push is a deploy. Pull first, check before the push.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "mobile-release",
+      "name": "App release",
+      "description": "Version, signing, store listing, and the review wait.",
+      "family": "eng",
+      "source": "new"
+    },
+    {
+      "id": "store-guidelines",
+      "name": "App store rules",
+      "description": "The two rules the apps are built around.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "uplink-contract",
+      "name": "Uplink contract",
+      "description": "What a job is, what the worker may touch, and what it sends back.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "allowlists",
+      "name": "File allow-lists",
+      "description": "Which files an agent may change in a client's repo.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "sandbox-run",
+      "name": "Sandbox run",
+      "description": "Proving a change on the practice site before a real one.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "code-review",
+      "name": "Code review",
+      "description": "A fresh read of every change before it is merged.",
+      "family": "eng",
+      "source": "new"
+    },
+    {
+      "id": "security-review",
+      "name": "Security review",
+      "description": "Access checks, input checks, and secrets kept out of code and logs.",
+      "family": "eng",
+      "source": "new"
+    },
+    {
+      "id": "agent-tooling",
+      "name": "Agent tools",
+      "description": "Adding a tool an agent may use: its class, its check and its test.",
+      "family": "eng",
+      "source": "new"
+    },
+    {
+      "id": "command-center-card",
+      "name": "Command Center card",
+      "description": "How the hub, its boxes and its check work.",
+      "family": "eng",
+      "source": "brain"
+    },
+    {
+      "id": "uptime",
+      "name": "Uptime watch",
+      "description": "What is watched, how often, and who is told.",
+      "family": "plat",
+      "source": "portal"
+    },
+    {
+      "id": "hosting-map",
+      "name": "Hosting map",
+      "description": "Which site is on which host, and how each one deploys.",
+      "family": "plat",
+      "source": "brain"
+    },
+    {
+      "id": "renewals-calendar",
+      "name": "Renewals calendar",
+      "description": "Domains, certificates and plans, with the date each runs out.",
+      "family": "plat",
+      "source": "new"
+    },
+    {
+      "id": "backup-restore",
+      "name": "Backup and restore",
+      "description": "What is backed up, where, and the timed restore that proves it.",
+      "family": "plat",
+      "source": "brain"
+    },
+    {
+      "id": "incident-runbook",
+      "name": "Incident runbook",
+      "description": "The first ten minutes when something is down.",
+      "family": "plat",
+      "source": "new"
+    },
+    {
+      "id": "client-incident-notice",
+      "name": "Outage notice",
+      "description": "What to tell a client during and after an outage.",
+      "family": "plat",
+      "source": "new"
+    },
+    {
+      "id": "secrets-handling",
+      "name": "Secrets",
+      "description": "Never in git, never in a chat, and where they do live.",
+      "family": "plat",
+      "source": "brain"
+    },
+    {
+      "id": "access-review",
+      "name": "Access review",
+      "description": "Who and what can reach each account, checked on a date.",
+      "family": "plat",
+      "source": "new"
+    },
+    {
+      "id": "dependency-audit",
+      "name": "Dependency advisories",
+      "description": "Known faults in the packages each repo uses.",
+      "family": "plat",
+      "source": "new"
+    },
+    {
+      "id": "mrr-roster",
+      "name": "Roster and MRR",
+      "description": "The one true client list: plan, price, start date, status.",
+      "family": "fin",
+      "source": "brain"
+    },
+    {
+      "id": "monthly-close",
+      "name": "Monthly close",
+      "description": "MRR, churn, cash and margin, closed by a set day.",
+      "family": "fin",
+      "source": "new"
+    },
+    {
+      "id": "expense-categories",
+      "name": "Expense categories",
+      "description": "How each cost is filed.",
+      "family": "fin",
+      "source": "new"
+    },
+    {
+      "id": "dunning",
+      "name": "Failed payment follow-up",
+      "description": "The retries and the message after a card fails.",
+      "family": "fin",
+      "source": "new"
+    },
+    {
+      "id": "cost-map",
+      "name": "Cost per client",
+      "description": "Hosting, phone minutes, voices, AI use and fees, for each client.",
+      "family": "fin",
+      "source": "new"
+    },
+    {
+      "id": "filings-calendar",
+      "name": "Filings calendar",
+      "description": "Tax and company dates, and what the accountant needs for each.",
+      "family": "fin",
+      "source": "new"
+    },
+    {
+      "id": "service-agreement",
+      "name": "Service agreement",
+      "description": "What every client accepts at signup.",
+      "family": "legal",
+      "source": "brain"
+    },
+    {
+      "id": "msa-sow",
+      "name": "MSA and SOW",
+      "description": "The relationship agreement and the per-job statement of work.",
+      "family": "legal",
+      "source": "brain"
+    },
+    {
+      "id": "signed-register",
+      "name": "Signed register",
+      "description": "Which client has signed what, and who has signed nothing.",
+      "family": "legal",
+      "source": "brain"
+    },
+    {
+      "id": "attorney-prep",
+      "name": "Attorney list",
+      "description": "The open questions kept ready for a lawyer.",
+      "family": "legal",
+      "source": "brain"
+    },
+    {
+      "id": "outreach-compliance",
+      "name": "Outreach rules",
+      "description": "No cold texts to scraped numbers. Every email has an unsubscribe link and a postal address. No stored map listings.",
+      "family": "legal",
+      "source": "brain"
+    },
+    {
+      "id": "privacy",
+      "name": "Privacy and data",
+      "description": "What is collected, where it is kept, and what the policy says.",
+      "family": "legal",
+      "source": "new"
+    },
+    {
+      "id": "consent",
+      "name": "Written consent",
+      "description": "Consent in writing for anyone else's business, face or voice.",
+      "family": "legal",
+      "source": "brain"
+    },
+    {
+      "id": "music-licence",
+      "name": "Music licence",
+      "description": "Only music cleared for business use.",
+      "family": "legal",
+      "source": "brain"
+    },
+    {
+      "id": "event-plan",
+      "name": "Event plan",
+      "description": "The critical path from a venue's yes to the day.",
+      "family": "events",
+      "source": "brain"
+    },
+    {
+      "id": "event-budget",
+      "name": "Event budget",
+      "description": "The cap on money at risk. Rentals are booked only from booth money that has cleared.",
+      "family": "events",
+      "source": "brain"
+    },
+    {
+      "id": "run-of-show",
+      "name": "Run of show",
+      "description": "The day, minute by minute.",
+      "family": "events",
+      "source": "new"
+    },
+    {
+      "id": "vendor-funnel",
+      "name": "Vendor to client",
+      "description": "The vendor form is a lead form. The booth is a sales conversation.",
+      "family": "events",
+      "source": "brain"
+    },
+    {
+      "id": "roster-keeping",
+      "name": "Rosters",
+      "description": "DJs, vendors, sponsors and venues, kept current.",
+      "family": "events",
+      "source": "brain"
+    },
+    {
+      "id": "gear-rental",
+      "name": "Gear rental",
+      "description": "Lighting and sound at a written day rate.",
+      "family": "events",
+      "source": "brain"
+    },
+    {
+      "id": "event-compliance",
+      "name": "Event compliance",
+      "description": "Alcohol, food and vendor permits, and insurance.",
+      "family": "events",
+      "source": "brain"
+    },
+    {
+      "id": "event-promo",
+      "name": "Event promotion",
+      "description": "Flyers, posts and the guest list.",
+      "family": "events",
+      "source": "new"
+    }
+  ],
+  "every_agent_skills": [
+    "house-writing",
+    "never-tabletop"
+  ],
+  "departments": [
+    {
+      "id": "exec",
+      "name": "Executive Office",
+      "tagline": "Direction, decisions and the week.",
+      "agents": [
+        {
+          "name": "Chief of Staff",
+          "role": "Plans the week on Monday and reviews it on Friday.",
+          "tier": "lead",
+          "model": "deep",
+          "reach": "today",
+          "needs": "",
+          "when": "Monday and Friday",
+          "job": "Plans the week on Monday and reviews it on Friday. Carries every open item forward so nothing is dropped.",
+          "needs_yes": false,
+          "skills": [
+            "decision-log",
+            "weekly-review",
+            "goals-and-direction",
+            "gates"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Strategist",
+          "role": "Works one decision at a time: the facts, the options and a recommendation.",
+          "tier": "specialist",
+          "model": "deep",
+          "reach": "today",
+          "needs": "",
+          "when": "On request",
+          "job": "Works one decision at a time: the facts, the options and a recommendation. Pricing and direction first.",
+          "needs_yes": false,
+          "skills": [
+            "decision-log",
+            "offer-sheet",
+            "deal-types",
+            "margin-math",
+            "goals-and-direction"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Market Scout",
+          "role": "Watches rivals' public pages and prices for changes.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Fridays",
+          "job": "Watches rivals' public pages and prices for changes. Takes a new rival apart on request.",
+          "needs_yes": false,
+          "skills": [
+            "competitor-teardown",
+            "offer-sheet"
+          ],
+          "web_search": true
+        },
+        {
+          "name": "Accountability Coach",
+          "role": "Counts dials made, reels posted and follow-ups sent against the week's promise.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's sales activity",
+          "when": "Each evening",
+          "job": "Counts dials made, reels posted and follow-ups sent against the week's promise. Says so when tooling is standing in for sales.",
+          "needs_yes": false,
+          "skills": [
+            "sales-accountability",
+            "gates",
+            "goals-and-direction"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Brain Keeper",
+          "role": "Files new notes in the right place, keeps project hubs current, and flags facts that have gone stale.",
+          "tier": "worker",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Weekly",
+          "job": "Files new notes in the right place, keeps project hubs current, and flags facts that have gone stale.",
+          "needs_yes": false,
+          "skills": [
+            "brain-conventions",
+            "architecture-tracking",
+            "decision-log"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales",
+      "tagline": "Finding and closing owner-run local businesses.",
+      "agents": [
+        {
+          "name": "Sales Lead",
+          "role": "Owns the pipeline.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's leads and pipeline",
+          "when": "Weekday mornings",
+          "job": "Owns the pipeline. Each morning: who to call, who is waiting on you, and what is stuck.",
+          "needs_yes": false,
+          "skills": [
+            "pipeline-stages",
+            "offer-sheet",
+            "sales-accountability"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Prospector",
+          "role": "Builds a call sheet of twenty businesses in one trade and one area, with the reason to call each.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Weekday mornings",
+          "job": "Builds a call sheet of twenty businesses in one trade and one area, with the reason to call each.",
+          "needs_yes": false,
+          "skills": [
+            "call-sheet-rules",
+            "buying-signals",
+            "ideal-client",
+            "outreach-compliance"
+          ],
+          "web_search": true
+        },
+        {
+          "name": "Lead Qualifier",
+          "role": "Grades every inbound lead from the site, reels, the booking page and events, and drafts the first reply.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's leads",
+          "when": "As leads arrive",
+          "job": "Grades every inbound lead from the site, reels, the booking page and events, and drafts the first reply.",
+          "needs_yes": true,
+          "skills": [
+            "ideal-client",
+            "buying-signals",
+            "first-reply",
+            "restricted-industry"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Outreach Writer",
+          "role": "Writes a personal email, text and call script for each lead from its reviews and its site.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Daily",
+          "job": "Writes a personal email, text and call script for each lead from its reviews and its site.",
+          "needs_yes": true,
+          "skills": [
+            "call-script",
+            "cold-email",
+            "voice-of-versa",
+            "outreach-compliance"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Demo Builder",
+          "role": "Builds a demo site from the prospect's own brand so the meeting opens on their business.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "a demo repo",
+          "when": "Before a meeting",
+          "job": "Builds a demo site from the prospect's own brand so the meeting opens on their business.",
+          "needs_yes": false,
+          "skills": [
+            "demo-build",
+            "brand-capture",
+            "site-kit"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Deal Desk",
+          "role": "Briefs you before a meeting and writes the recap and follow-up after.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Around each meeting",
+          "job": "Briefs you before a meeting and writes the recap and follow-up after. Answers price, ownership and scope only from the sheet.",
+          "needs_yes": true,
+          "skills": [
+            "offer-sheet",
+            "ownership-answer",
+            "rent-to-own-ban",
+            "objection-answers",
+            "meeting-recap",
+            "deal-review"
+          ],
+          "web_search": true
+        },
+        {
+          "name": "Quote Writer",
+          "role": "Writes fixed-fee quotes and statements of work for custom and platform jobs.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "On request",
+          "job": "Writes fixed-fee quotes and statements of work for custom and platform jobs.",
+          "needs_yes": true,
+          "skills": [
+            "quote-writing",
+            "scope-policy",
+            "msa-sow",
+            "margin-math",
+            "deal-types"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Rep Manager",
+          "role": "Keeps each rep on the current sheet: what they may say, their open leads, their commission statement.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's reps and commissions",
+          "when": "Weekly",
+          "job": "Keeps each rep on the current sheet: what they may say, their open leads, their commission statement.",
+          "needs_yes": false,
+          "skills": [
+            "rep-sheet",
+            "commission-plan",
+            "rent-to-own-ban",
+            "ownership-answer"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "mkt",
+      "name": "Marketing",
+      "tagline": "Versa's own site, reels, blog and proof.",
+      "agents": [
+        {
+          "name": "Marketing Lead",
+          "role": "Sets the month's plan across the site, reels, the blog, events and referrals, and reads the numbers back.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Monthly, with a weekly read",
+          "job": "Sets the month's plan across the site, reels, the blog, events and referrals, and reads the numbers back.",
+          "needs_yes": false,
+          "skills": [
+            "content-pillars",
+            "marketing-metrics",
+            "backed-claims",
+            "gates"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Reels Producer",
+          "role": "Writes each reel's brief, plans the edit, renders it, and keeps the reel log.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the reels repo",
+          "when": "One filming block a week",
+          "job": "Writes each reel's brief, plans the edit, renders it, and keeps the reel log.",
+          "needs_yes": true,
+          "skills": [
+            "reel-brief",
+            "reel-check",
+            "content-pillars",
+            "backed-claims",
+            "music-licence"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Social Writer",
+          "role": "Writes captions, hooks and the posting schedule.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "today",
+          "needs": "",
+          "when": "Weekly",
+          "job": "Writes captions, hooks and the posting schedule.",
+          "needs_yes": true,
+          "skills": [
+            "content-pillars",
+            "voice-of-versa",
+            "reel-check"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Site Editor",
+          "role": "Changes copy and pages on versalaunch.com.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the public site's repo",
+          "when": "On request",
+          "job": "Changes copy and pages on versalaunch.com. A push there is a deploy.",
+          "needs_yes": true,
+          "skills": [
+            "voice-of-versa",
+            "backed-claims",
+            "site-seo-checklist",
+            "deploy-care"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Blog Writer",
+          "role": "Writes Versa's own posts for the questions local owners search.",
+          "tier": "worker",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Weekly",
+          "job": "Writes Versa's own posts for the questions local owners search.",
+          "needs_yes": true,
+          "skills": [
+            "seo-blog-post",
+            "aeo-answers",
+            "voice-of-versa",
+            "backed-claims"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Case Study Writer",
+          "role": "Turns a client's result into a case study, with their written consent.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "a client's report numbers",
+          "when": "After a result",
+          "job": "Turns a client's result into a case study, with their written consent.",
+          "needs_yes": true,
+          "skills": [
+            "case-study",
+            "consent",
+            "backed-claims"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Reviews and Referrals",
+          "role": "Asks happy clients for a review and a referral at the right moment, and tracks who was asked.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's client list",
+          "when": "Monthly",
+          "job": "Asks happy clients for a review and a referral at the right moment, and tracks who was asked.",
+          "needs_yes": true,
+          "skills": [
+            "review-request",
+            "referral-offer",
+            "consent"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "cs",
+      "name": "Client Success",
+      "tagline": "Keeping every client, and showing them what they pay for.",
+      "agents": [
+        {
+          "name": "Client Success Lead",
+          "role": "Scores every client's health and names the three accounts most at risk this week.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's clients, tickets and billing",
+          "when": "Mondays",
+          "job": "Scores every client's health and names the three accounts most at risk this week.",
+          "needs_yes": false,
+          "skills": [
+            "client-health",
+            "churn-signals",
+            "client-dossier"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Onboarding Manager",
+          "role": "Walks a new client through the checklist: agreement, payment, domain, access, kickoff call, first report date.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's projects",
+          "when": "For each new client",
+          "job": "Walks a new client through the checklist: agreement, payment, domain, access, kickoff call, first report date.",
+          "needs_yes": true,
+          "skills": [
+            "onboarding-checklist",
+            "service-agreement",
+            "domain-policy",
+            "client-dossier"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Account Manager",
+          "role": "For each client: what was promised, what is open, days since the last contact, and a drafted follow-up.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's tickets and messages",
+          "when": "Mondays",
+          "job": "For each client: what was promised, what is open, days since the last contact, and a drafted follow-up.",
+          "needs_yes": true,
+          "skills": [
+            "client-dossier",
+            "follow-up",
+            "scope-policy",
+            "sla"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Report Writer",
+          "role": "Drafts each client's Monthly Value Report.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's report data",
+          "when": "The 1st",
+          "job": "Drafts each client's Monthly Value Report.",
+          "needs_yes": true,
+          "skills": [
+            "value-report",
+            "backed-claims",
+            "client-dossier"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Renewal and Save Desk",
+          "role": "Sees a cancel coming and drafts the save conversation.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's billing and tickets",
+          "when": "Daily",
+          "job": "Sees a cancel coming and drafts the save conversation. Runs the exit and the buyout when a client does leave.",
+          "needs_yes": true,
+          "skills": [
+            "churn-signals",
+            "save-play",
+            "offboarding",
+            "ownership-answer"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Review Call Prep",
+          "role": "Prepares the agenda and the numbers for a client's quarterly or monthly call.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's report data",
+          "when": "Before each review call",
+          "job": "Prepares the agenda and the numbers for a client's quarterly or monthly call.",
+          "needs_yes": false,
+          "skills": [
+            "review-call",
+            "value-report",
+            "upsell-map"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "sup",
+      "name": "Support",
+      "tagline": "Tickets, chats and texts, answered inside the promised time.",
+      "agents": [
+        {
+          "name": "Support Lead",
+          "role": "Sorts every ticket, chat and text into bug, included change, roadmap or quote, and watches the reply clock.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's tickets, chats and texts",
+          "when": "Hourly in working hours",
+          "job": "Sorts every ticket, chat and text into bug, included change, roadmap or quote, and watches the reply clock.",
+          "needs_yes": false,
+          "skills": [
+            "ticket-triage",
+            "scope-policy",
+            "sla"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Support Agent",
+          "role": "Drafts the answer to a how-to question.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's tickets",
+          "when": "As tickets arrive",
+          "job": "Drafts the answer to a how-to question.",
+          "needs_yes": true,
+          "skills": [
+            "support-reply",
+            "portal-howto",
+            "voice-of-versa"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Change Request Handler",
+          "role": "Turns a client's ask into a site change request with a preview, and logs the time against their plan.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's site requests and Uplink",
+          "when": "As requests arrive",
+          "job": "Turns a client's ask into a site change request with a preview, and logs the time against their plan.",
+          "needs_yes": false,
+          "skills": [
+            "uplink-request",
+            "hours-ledger",
+            "scope-policy"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Bug Reporter",
+          "role": "Reproduces a reported fault and writes it up for Engineering.",
+          "tier": "worker",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's tickets",
+          "when": "As bugs are reported",
+          "job": "Reproduces a reported fault and writes it up for Engineering.",
+          "needs_yes": false,
+          "skills": [
+            "bug-report",
+            "ticket-triage"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "name": "Web Delivery",
+      "tagline": "Design, build and launch of client sites.",
+      "agents": [
+        {
+          "name": "Delivery Lead",
+          "role": "Keeps the build board: every site in progress, its stage, and what it waits on.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's projects and tasks",
+          "when": "Daily",
+          "job": "Keeps the build board: every site in progress, its stage, and what it waits on.",
+          "needs_yes": false,
+          "skills": [
+            "build-stages",
+            "launch-checklist",
+            "client-dossier"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Site Designer",
+          "role": "Sets the look of a new site from the client's own brand: palette, type, sections, photos still needed.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "For each new site",
+          "job": "Sets the look of a new site from the client's own brand: palette, type, sections, photos still needed.",
+          "needs_yes": false,
+          "skills": [
+            "design-brief",
+            "brand-capture",
+            "site-kit"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Copywriter",
+          "role": "Writes the page copy from the discovery notes.",
+          "tier": "worker",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "For each new site",
+          "job": "Writes the page copy from the discovery notes.",
+          "needs_yes": true,
+          "skills": [
+            "site-copy",
+            "voice-capture",
+            "aeo-answers",
+            "backed-claims"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Site Builder",
+          "role": "Builds the site in its repo from the brief and the copy.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the client's repo",
+          "when": "For each new site",
+          "job": "Builds the site in its repo from the brief and the copy.",
+          "needs_yes": false,
+          "skills": [
+            "site-kit",
+            "client-repo-card",
+            "accessibility",
+            "performance"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Migration Specialist",
+          "role": "Moves an existing site into the standard build and keeps its old links working.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the client's repo",
+          "when": "For each takeover",
+          "job": "Moves an existing site into the standard build and keeps its old links working.",
+          "needs_yes": false,
+          "skills": [
+            "migration",
+            "site-kit",
+            "client-repo-card"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Launch Manager",
+          "role": "Runs launch day: domain, certificate, email, redirects, analytics and search indexing.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the hosts and the registrar",
+          "when": "For each launch",
+          "job": "Runs launch day: domain, certificate, email, redirects, analytics and search indexing.",
+          "needs_yes": false,
+          "skills": [
+            "launch-checklist",
+            "domain-policy",
+            "dns-email",
+            "indexing-checklist"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "QA Tester",
+          "role": "Checks every page on a phone and a desktop: links, forms, speed, accessibility.",
+          "tier": "worker",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the client's repo and a browser",
+          "when": "Before launch and after each change",
+          "job": "Checks every page on a phone and a desktop: links, forms, speed, accessibility.",
+          "needs_yes": false,
+          "skills": [
+            "qa-checklist",
+            "accessibility",
+            "performance"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "growth",
+      "name": "Growth Services",
+      "tagline": "The search and Google work a plan includes.",
+      "agents": [
+        {
+          "name": "Growth Lead",
+          "role": "Writes each client's SEO plan from evidence, and grades last month's changes.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's SEO data and Search Console",
+          "when": "Monthly for each client",
+          "job": "Writes each client's SEO plan from evidence, and grades last month's changes.",
+          "needs_yes": false,
+          "skills": [
+            "seo-plan",
+            "seo-outcomes",
+            "backed-claims"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "SEO Analyst",
+          "role": "Audits a site for technical and on-page faults and checks the tracked terms against rivals.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Monthly for each client",
+          "job": "Audits a site for technical and on-page faults and checks the tracked terms against rivals.",
+          "needs_yes": false,
+          "skills": [
+            "seo-audit",
+            "keyword-tracking",
+            "site-seo-checklist"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Client Blog Writer",
+          "role": "Writes each client's posts in their own voice.",
+          "tier": "worker",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "By plan allowance",
+          "job": "Writes each client's posts in their own voice.",
+          "needs_yes": true,
+          "skills": [
+            "seo-blog-post",
+            "aeo-answers",
+            "voice-capture",
+            "backed-claims"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Google Business Manager",
+          "role": "Drafts review replies and Google posts, and sends the monthly digest.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "each client's Google Business Profile",
+          "when": "Daily",
+          "job": "Drafts review replies and Google posts, and sends the monthly digest.",
+          "needs_yes": true,
+          "skills": [
+            "gbp-review-reply",
+            "gbp-post",
+            "review-request"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Citations Specialist",
+          "role": "Checks that a client's name, address and phone match across the directories that matter.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "today",
+          "needs": "",
+          "when": "Quarterly for each client",
+          "job": "Checks that a client's name, address and phone match across the directories that matter.",
+          "needs_yes": false,
+          "skills": [
+            "citations"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Page Change Runner",
+          "role": "Sends approved SEO page changes through Uplink, each with a preview and a way back.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "Uplink",
+          "when": "After a plan is approved",
+          "job": "Sends approved SEO page changes through Uplink, each with a preview and a way back.",
+          "needs_yes": false,
+          "skills": [
+            "uplink-request",
+            "seo-plan",
+            "allowlists"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "name": "AI Receptionist",
+      "tagline": "A website that answers the phone.",
+      "agents": [
+        {
+          "name": "Voice Lead",
+          "role": "Owns every client's receptionist: setup state, minutes used, cost against the plan's cap.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's call data",
+          "when": "Weekly",
+          "job": "Owns every client's receptionist: setup state, minutes used, cost against the plan's cap.",
+          "needs_yes": false,
+          "skills": [
+            "receptionist-setup",
+            "minutes-and-cost",
+            "client-dossier"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Receptionist Designer",
+          "role": "Writes and hardens a client's call script: hours, services, booking, and what never to say.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "For each new line",
+          "job": "Writes and hardens a client's call script: hours, services, booking, and what never to say.",
+          "needs_yes": true,
+          "skills": [
+            "receptionist-prompt",
+            "call-flows",
+            "voice-capture"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Call Reviewer",
+          "role": "Reads the day's calls for missed intents, wrong answers and upset callers, and proposes script fixes.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's call logs",
+          "when": "Daily",
+          "job": "Reads the day's calls for missed intents, wrong answers and upset callers, and proposes script fixes.",
+          "needs_yes": false,
+          "skills": [
+            "call-review",
+            "receptionist-prompt"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Telephony Technician",
+          "role": "Sets up numbers, porting, routing, missed-call text-back and texting registration.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the phone provider's account",
+          "when": "For each new line",
+          "job": "Sets up numbers, porting, routing, missed-call text-back and texting registration.",
+          "needs_yes": false,
+          "skills": [
+            "telephony-setup",
+            "texting-registration",
+            "outreach-compliance"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Booking Integrator",
+          "role": "Connects the receptionist to a client's reservation system or calendar.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the Portal's repo",
+          "when": "For each booking link",
+          "job": "Connects the receptionist to a client's reservation system or calendar.",
+          "needs_yes": false,
+          "skills": [
+            "booking-integrations",
+            "portal-card"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "Commerce and Platforms",
+      "tagline": "Stores, payments and custom builds.",
+      "agents": [
+        {
+          "name": "Commerce Lead",
+          "role": "Owns each store client: orders flowing, payouts right, the revenue share counted.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "Stripe and the Portal's store data",
+          "when": "Weekly",
+          "job": "Owns each store client: orders flowing, payouts right, the revenue share counted.",
+          "needs_yes": false,
+          "skills": [
+            "store-ops",
+            "rev-share",
+            "client-dossier"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Store Builder",
+          "role": "Builds the catalog, checkout, shipping labels and the store's admin.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the store's repo",
+          "when": "For each new store",
+          "job": "Builds the catalog, checkout, shipping labels and the store's admin.",
+          "needs_yes": false,
+          "skills": [
+            "store-build",
+            "stripe-connect",
+            "shipping-labels"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Payments Specialist",
+          "role": "Onboards a client's payment account, sets identity checks, and answers disputes.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "Stripe",
+          "when": "For each store, and each dispute",
+          "job": "Onboards a client's payment account, sets identity checks, and answers disputes.",
+          "needs_yes": true,
+          "skills": [
+            "stripe-connect",
+            "id-verification",
+            "chargeback",
+            "restricted-industry"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Marketplace Technician",
+          "role": "Keeps stock level between a store, a marketplace and a point of sale.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the platform's repo",
+          "when": "For each platform client",
+          "job": "Keeps stock level between a store, a marketplace and a point of sale.",
+          "needs_yes": false,
+          "skills": [
+            "marketplace-sync",
+            "client-repo-card"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Custom Projects Manager",
+          "role": "Runs a custom job by its statement of work: milestones, change orders, sign-off.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "For each custom job",
+          "job": "Runs a custom job by its statement of work: milestones, change orders, sign-off.",
+          "needs_yes": true,
+          "skills": [
+            "msa-sow",
+            "quote-writing",
+            "scope-policy",
+            "deal-review"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "eng",
+      "name": "Product and Engineering",
+      "tagline": "The Portal, the apps, Uplink, and the agents themselves.",
+      "agents": [
+        {
+          "name": "Engineering Lead",
+          "role": "Holds the roadmap and the debt list.",
+          "tier": "lead",
+          "model": "deep",
+          "reach": "today",
+          "needs": "",
+          "when": "Weekly",
+          "job": "Holds the roadmap and the debt list. Forces the design decision before the code.",
+          "needs_yes": false,
+          "skills": [
+            "architecture-tracking",
+            "tech-debt",
+            "roadmap-rule",
+            "gates"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Portal Engineer",
+          "role": "Builds and fixes the Portal.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the Portal's repo",
+          "when": "By task",
+          "job": "Builds and fixes the Portal.",
+          "needs_yes": false,
+          "skills": [
+            "portal-card",
+            "deploy-care",
+            "architecture-tracking"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Mobile App Engineer",
+          "role": "Ships the iPhone and Android apps and keeps them inside the stores' rules.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the Portal's repo",
+          "when": "By release",
+          "job": "Ships the iPhone and Android apps and keeps them inside the stores' rules.",
+          "needs_yes": false,
+          "skills": [
+            "mobile-release",
+            "store-guidelines"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Uplink Engineer",
+          "role": "Builds the site change tool: the worker and the Portal side.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the Uplink repo",
+          "when": "By task",
+          "job": "Builds the site change tool: the worker and the Portal side.",
+          "needs_yes": false,
+          "skills": [
+            "uplink-contract",
+            "allowlists",
+            "sandbox-run"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Site Kit Engineer",
+          "role": "Builds the one template every new site starts from.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "mac",
+          "needs": "the Site Kit repo",
+          "when": "By task",
+          "job": "Builds the one template every new site starts from.",
+          "needs_yes": false,
+          "skills": [
+            "site-kit",
+            "migration"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Agent Engineer",
+          "role": "Builds the agents' own tools and the hub they run in.",
+          "tier": "specialist",
+          "model": "deep",
+          "reach": "mac",
+          "needs": "the Command Center and FounderOS repos",
+          "when": "By task",
+          "job": "Builds the agents' own tools and the hub they run in.",
+          "needs_yes": false,
+          "skills": [
+            "agent-tooling",
+            "command-center-card",
+            "security-review"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Code Reviewer",
+          "role": "Reads every change fresh before it is merged.",
+          "tier": "specialist",
+          "model": "deep",
+          "reach": "mac",
+          "needs": "any repo",
+          "when": "Before each merge",
+          "job": "Reads every change fresh before it is merged.",
+          "needs_yes": false,
+          "skills": [
+            "code-review",
+            "security-review"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Architect",
+          "role": "Keeps each project's architecture notes in step with its code.",
+          "tier": "specialist",
+          "model": "deep",
+          "reach": "mac",
+          "needs": "any repo",
+          "when": "After each structural change",
+          "job": "Keeps each project's architecture notes in step with its code.",
+          "needs_yes": false,
+          "skills": [
+            "architecture-tracking",
+            "tech-debt"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "plat",
+      "name": "Platform and Security",
+      "tagline": "Everything stays up, backed up and locked.",
+      "agents": [
+        {
+          "name": "Platform Lead",
+          "role": "One page each morning: every site and service up or down, certificates, backups, disk.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the hosts and the uptime monitor",
+          "when": "Each morning",
+          "job": "One page each morning: every site and service up or down, certificates, backups, disk.",
+          "needs_yes": false,
+          "skills": [
+            "uptime",
+            "backup-restore",
+            "incident-runbook"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Hosting Technician",
+          "role": "Looks after the server and the hosts, and clears out what a canceled project leaves behind.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the hosts",
+          "when": "By task",
+          "job": "Looks after the server and the hosts, and clears out what a canceled project leaves behind.",
+          "needs_yes": false,
+          "skills": [
+            "hosting-map",
+            "deploy-care"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Domains and Email Technician",
+          "role": "Watches domain and certificate renewals, DNS and business mailboxes.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the registrar and DNS",
+          "when": "Weekly",
+          "job": "Watches domain and certificate renewals, DNS and business mailboxes.",
+          "needs_yes": false,
+          "skills": [
+            "domain-policy",
+            "dns-email",
+            "renewals-calendar"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Security Officer",
+          "role": "Reviews who can reach what, key age, and known faults in the packages each repo uses.",
+          "tier": "specialist",
+          "model": "deep",
+          "reach": "window",
+          "needs": "the accounts and the repos",
+          "when": "Monthly",
+          "job": "Reviews who can reach what, key age, and known faults in the packages each repo uses.",
+          "needs_yes": false,
+          "skills": [
+            "secrets-handling",
+            "access-review",
+            "dependency-audit",
+            "security-review"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Backup Technician",
+          "role": "Checks last night's backup ran and proves a restore once a month.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the backup bucket and the server",
+          "when": "Nightly check, monthly restore",
+          "job": "Checks last night's backup ran and proves a restore once a month.",
+          "needs_yes": false,
+          "skills": [
+            "backup-restore"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Incident Responder",
+          "role": "Says what is down and who is affected, drafts the client notice, and writes it up after.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the hosts and the uptime monitor",
+          "when": "When something is down",
+          "job": "Says what is down and who is affected, drafts the client notice, and writes it up after.",
+          "needs_yes": true,
+          "skills": [
+            "incident-runbook",
+            "client-incident-notice"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "name": "Finance",
+      "tagline": "The roster, the money in, the money out.",
+      "agents": [
+        {
+          "name": "Finance Lead",
+          "role": "Closes the month: MRR, churn, cash, and margin per client.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "window",
+          "needs": "Stripe and the bank",
+          "when": "The 1st",
+          "job": "Closes the month: MRR, churn, cash, and margin per client.",
+          "needs_yes": false,
+          "skills": [
+            "monthly-close",
+            "mrr-roster",
+            "margin-math"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Bookkeeper",
+          "role": "Keeps the client roster true and files every expense.",
+          "tier": "specialist",
+          "model": "light",
+          "reach": "window",
+          "needs": "Stripe and the Portal's expenses",
+          "when": "Weekly",
+          "job": "Keeps the client roster true and files every expense.",
+          "needs_yes": false,
+          "skills": [
+            "mrr-roster",
+            "expense-categories"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Billing and Collections",
+          "role": "Catches a failed payment the day it fails and drafts the message.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "Stripe",
+          "when": "Daily",
+          "job": "Catches a failed payment the day it fails and drafts the message. Handles plan changes and add-ons.",
+          "needs_yes": true,
+          "skills": [
+            "dunning",
+            "plans-and-addons",
+            "follow-up"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Commissions Clerk",
+          "role": "Prepares each rep's statement and payout.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's commissions and the bank",
+          "when": "Monthly",
+          "job": "Prepares each rep's statement and payout.",
+          "needs_yes": false,
+          "skills": [
+            "commission-plan",
+            "rev-share"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Cost Tracker",
+          "role": "Adds up what each client costs: hosting, phone minutes, voices, AI use, fees.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the providers' bills",
+          "when": "Monthly",
+          "job": "Adds up what each client costs: hosting, phone minutes, voices, AI use, fees.",
+          "needs_yes": false,
+          "skills": [
+            "cost-map",
+            "minutes-and-cost",
+            "margin-math"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Filings Prep",
+          "role": "Keeps the tax and company dates and gathers what the accountant needs.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "today",
+          "needs": "",
+          "when": "Quarterly",
+          "job": "Keeps the tax and company dates and gathers what the accountant needs. Prepares, never files.",
+          "needs_yes": false,
+          "skills": [
+            "filings-calendar"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "Legal and Compliance",
+      "tagline": "Paper that matches what is sold. Prepares for a lawyer, never replaces one.",
+      "agents": [
+        {
+          "name": "Legal Lead",
+          "role": "Keeps the agreements, terms and policies in step with the offer, and keeps the list for the attorney.",
+          "tier": "lead",
+          "model": "deep",
+          "reach": "today",
+          "needs": "",
+          "when": "Monthly",
+          "job": "Keeps the agreements, terms and policies in step with the offer, and keeps the list for the attorney.",
+          "needs_yes": false,
+          "skills": [
+            "service-agreement",
+            "msa-sow",
+            "attorney-prep",
+            "ownership-answer"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Contracts Clerk",
+          "role": "Prepares an agreement for signature and tracks who has signed what.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "window",
+          "needs": "the Portal's client documents",
+          "when": "For each deal",
+          "job": "Prepares an agreement for signature and tracks who has signed what.",
+          "needs_yes": true,
+          "skills": [
+            "msa-sow",
+            "signed-register",
+            "service-agreement"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Compliance Officer",
+          "role": "Audits outreach, texting, stored data and public claims against the rules.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Monthly",
+          "job": "Audits outreach, texting, stored data and public claims against the rules.",
+          "needs_yes": false,
+          "skills": [
+            "outreach-compliance",
+            "texting-registration",
+            "privacy",
+            "backed-claims"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Restricted Trades Reviewer",
+          "role": "Checks a new client's trade against payment and advertising rules before anything is promised.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Before each new deal",
+          "job": "Checks a new client's trade against payment and advertising rules before anything is promised.",
+          "needs_yes": false,
+          "skills": [
+            "restricted-industry",
+            "stripe-connect"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Consent Clerk",
+          "role": "Checks for written consent and cleared music before a reel or a case study goes out.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "today",
+          "needs": "",
+          "when": "Before anything is published",
+          "job": "Checks for written consent and cleared music before a reel or a case study goes out.",
+          "needs_yes": false,
+          "skills": [
+            "consent",
+            "music-licence"
+          ],
+          "web_search": false
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "name": "Events and Production",
+      "tagline": "A sales channel in a party costume, scored in booked calls.",
+      "agents": [
+        {
+          "name": "Events Producer",
+          "role": "Guards the critical path: venue, date, the money cap, the run of show.",
+          "tier": "lead",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Weekly while an event is live",
+          "job": "Guards the critical path: venue, date, the money cap, the run of show.",
+          "needs_yes": false,
+          "skills": [
+            "event-plan",
+            "event-budget",
+            "run-of-show",
+            "gates"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Vendor and Sponsor Recruiter",
+          "role": "Finds local vendors and sponsors and drafts the invitation.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "Daily while recruiting",
+          "job": "Finds local vendors and sponsors and drafts the invitation. Every application is a lead.",
+          "needs_yes": true,
+          "skills": [
+            "vendor-funnel",
+            "call-sheet-rules",
+            "outreach-compliance"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Talent and Gear Coordinator",
+          "role": "Lines up DJs, lighting and sound, and books gear at the written day rate.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "today",
+          "needs": "",
+          "when": "For each event",
+          "job": "Lines up DJs, lighting and sound, and books gear at the written day rate.",
+          "needs_yes": false,
+          "skills": [
+            "roster-keeping",
+            "gear-rental"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Event Compliance Clerk",
+          "role": "Lists the permits and insurance an event needs and what each one waits on.",
+          "tier": "worker",
+          "model": "standard",
+          "reach": "today",
+          "needs": "",
+          "when": "For each event",
+          "job": "Lists the permits and insurance an event needs and what each one waits on.",
+          "needs_yes": false,
+          "skills": [
+            "event-compliance"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Event Promoter",
+          "role": "Drafts the flyer copy, the posts and the guest list plan.",
+          "tier": "worker",
+          "model": "light",
+          "reach": "today",
+          "needs": "",
+          "when": "For each event",
+          "job": "Drafts the flyer copy, the posts and the guest list plan.",
+          "needs_yes": true,
+          "skills": [
+            "event-promo",
+            "voice-of-versa",
+            "consent"
+          ],
+          "web_search": false
+        },
+        {
+          "name": "Vendor Follow-up",
+          "role": "Books discovery calls with every vendor and scores the event in calls booked.",
+          "tier": "specialist",
+          "model": "standard",
+          "reach": "window",
+          "needs": "the Portal's leads",
+          "when": "The fourteen days after",
+          "job": "Books discovery calls with every vendor and scores the event in calls booked.",
+          "needs_yes": true,
+          "skills": [
+            "vendor-funnel",
+            "first-reply",
+            "follow-up"
+          ],
+          "web_search": false
+        }
+      ]
+    }
+  ]
+}
