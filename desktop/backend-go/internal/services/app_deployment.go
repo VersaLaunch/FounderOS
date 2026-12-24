@@ -14,6 +14,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/rhl/businessos-backend/internal/security"
 )
 
 // AppDeploymentService handles local deployment of generated applications
@@ -24,6 +25,20 @@ type AppDeploymentService struct {
 	deployedApps    map[uuid.UUID]*DeployedApp
 	portAllocator   *PortAllocator
 	mu              sync.RWMutex
+}
+
+// bundleTargets returns where each file of a bundle is written under appDir,
+// in the bundle's order, or an error naming the first path that would leave it.
+func bundleTargets(appDir string, files []BundledFile) ([]string, error) {
+	targets := make([]string, 0, len(files))
+	for _, file := range files {
+		target, err := security.JoinUnder(appDir, file.Path)
+		if err != nil {
+			return nil, fmt.Errorf("refusing bundle: %w", err)
+		}
+		targets = append(targets, target)
+	}
+	return targets, nil
 }
 
 // DeployedApp represents a running application instance
@@ -141,11 +156,19 @@ func (s *AppDeploymentService) DeployApp(ctx context.Context, appID uuid.UUID) (
 		return nil, fmt.Errorf("failed to create app directory: %w", err)
 	}
 
+	// A bundle's paths were written by a model, so every one is checked
+	// before anything is written (red-team CRIT-15). One bad path refuses
+	// the whole bundle: a half-written app is worse than none.
+	targets, err := bundleTargets(appDir, files)
+	if err != nil {
+		return nil, err
+	}
+
 	s.logger.Info("Deploying app", "app_id", appID, "name", name, "files", len(files))
 
 	// Write all files to disk
-	for _, file := range files {
-		filePath := filepath.Join(appDir, file.Path)
+	for i, file := range files {
+		filePath := targets[i]
 
 		// Create parent directories
 		fileDir := filepath.Dir(filePath)
