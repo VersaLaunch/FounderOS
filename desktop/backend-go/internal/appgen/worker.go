@@ -7,6 +7,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/rhl/businessos-backend/internal/security"
 	sdk "github.com/severity1/claude-agent-sdk-go"
 )
 
@@ -215,9 +216,20 @@ func (w *workerImpl) emitProgress(taskID, status, message string, progress int) 
 	}
 }
 
-// parseCodeBlocksFromResponse extracts code blocks from markdown-formatted response
+// parseCodeBlocksFromResponse extracts code blocks from markdown-formatted response.
+// A block's path is written by the model, so a block whose path could leave
+// the app's folder is dropped here, before it is stored (red-team CRIT-15).
+// The write itself checks again (services.bundleTargets).
 func parseCodeBlocksFromResponse(text string) map[string]string {
 	files := make(map[string]string)
+	keep := func(path, content string) {
+		clean, err := security.SafeRelPath(path)
+		if err != nil {
+			slog.Warn("appgen: dropped a generated file with an unsafe path", "error", err)
+			return
+		}
+		files[clean] = content
+	}
 
 	// Split by code fence markers
 	lines := strings.Split(text, "\n")
@@ -276,7 +288,7 @@ func parseCodeBlocksFromResponse(text string) map[string]string {
 				// End of code block
 				inCodeBlock = false
 				if currentFile != "" && len(currentContent) > 0 {
-					files[currentFile] = strings.Join(currentContent, "\n")
+					keep(currentFile, strings.Join(currentContent, "\n"))
 				}
 				currentFile = ""
 				currentContent = []string{}
@@ -292,7 +304,7 @@ func parseCodeBlocksFromResponse(text string) map[string]string {
 
 	// Handle unclosed code block (edge case)
 	if inCodeBlock && currentFile != "" && len(currentContent) > 0 {
-		files[currentFile] = strings.Join(currentContent, "\n")
+		keep(currentFile, strings.Join(currentContent, "\n"))
 	}
 
 	return files
