@@ -202,7 +202,7 @@ Every name the Go server reads goes in `desktop/backend-go/.env` unless the row 
 
 | Var | Default | Required | What it does |
 |---|---|---|---|
-| `FOS_FAKES` | `llm,miosa,cintel,zernio,apify,stripe,worker,drive` (`dev.sh`) | no | which services run on Go fakes. Names: `llm`, `miosa`, `cintel`, `zernio`, `apify`, `oe`, `stripe`, `worker`, `drive`, plus Funnel's `attio`, `gohighlevel`, `trakyo`. A present but empty line turns every fake off |
+| `FOS_FAKES` | `llm,miosa,cintel,zernio,apify,stripe,worker,drive` (`dev.sh`) | no | which services run on Go fakes. Names: `llm`, `miosa`, `cintel`, `zernio`, `apify`, `oe`, `stripe`, `worker`, `drive`, plus Funnel's `attio`, `gohighlevel`, `trakyo`, and the Client Portal window's `portal`. A present but empty line turns every fake off |
 | `FOS_FAKE_SCENARIO`, `FOS_FAKE_SCENARIO_<NAME>` | `ok` | no | `ok`, `slow`, `error`, `not_configured`, `rate_limited`. Extra modes: OE `embedder_down`, `empty_rag`; MIOSA `no_rate`, `credits_low`, `resize_restart`, `embed_bad_host`, `list_data_shape`; Stripe `no_customer`, `past_due` |
 | `FOS_LIVE_SPEND_OK` | `0` | for live money | `1` allows live spend |
 | `FOS_LIVE_SPEND_CAP_USD` | `0` | with the above | the install's live spend cap in dollars. `0` means no live spend at all |
@@ -334,7 +334,7 @@ The pusher sends only folded numbers: plan, day, model, lane and token counts. A
 Connections (`/connections`) shows each tool as Live, Key saved, Error or Not set up. Live means a free health check passed against the key in use within the last 15 minutes. A key that's present but unchecked reads Key saved. A fake never reads Live.
 
 - **Install keys** (OptimalEngine, Cloud computers, the Content Lab engine) come from the backend env only. Set them there and restart.
-- **Workspace keys** (models, Zernio, Apify, Trakyo, Attio, GoHighLevel, Stripe, ManyChat) can be saved per workspace by an admin; a saved key wins over the env. They're sealed with `TOKEN_ENCRYPTION_KEY`, shown only as "Saved, ends a1b2" (no ending under 12 characters, managers and up only) and never sent back.
+- **Workspace keys** (models, Zernio, Apify, Trakyo, Attio, GoHighLevel, Client Portal, Stripe, ManyChat) can be saved per workspace by an admin; a saved key wins over the env. They're sealed with `TOKEN_ENCRYPTION_KEY`, shown only as "Saved, ends a1b2" (no ending under 12 characters, managers and up only) and never sent back.
 - **Sign-ins** (Gmail, Google Calendar, Outlook, Slack, Notion, Linear, HubSpot, ClickUp, Airtable) are per person. The install needs the provider's OAuth app; without it, Connect answers "This install has no … OAuth app. Set <VAR> in the install's .env." Fathom is per person too, with an API key instead of an app.
 
 | Var | Default | What it does |
@@ -360,12 +360,56 @@ Per connection (the app's docs links point at these anchors):
 - <a id="connections-trakyo"></a>**Trakyo**: `TRAKYO_API_KEY`, `TRAKYO_ACCOUNT_ID`. No pinned check, so Key saved.
 - <a id="connections-attio"></a>**Attio**: `ATTIO_API_KEY`. Check: `GET /v2/self` (the token must be active).
 - <a id="connections-gohighlevel"></a>**GoHighLevel**: `GHL_API_KEY`, `GHL_LOCATION_ID`. The check reads the location.
+- <a id="connections-client-portal"></a>**Client Portal**: `PORTAL_URL`, `PORTAL_AGENT_API_KEY`. Check: `GET /api/agent/v1/health` with the key; a Portal with no key set answers 404 and reads as switched off. See [Client Portal window](#client-portal-window).
 - <a id="connections-stripe"></a>**Stripe**: `STRIPE_SECRET_KEY`. The check reads the balance.
 - <a id="connections-manychat"></a>**ManyChat**: `MANYCHAT_API_KEY`. Check: `GET /fb/page/getInfo`.
 - <a id="connections-google"></a>**Gmail and Google Calendar**: the Google app. Each person connects their own account; disconnecting one disconnects both.
 - <a id="connections-microsoft"></a>**Outlook**: the Microsoft app.
 - <a id="connections-slack"></a><a id="connections-notion"></a><a id="connections-linear"></a><a id="connections-hubspot"></a><a id="connections-clickup"></a><a id="connections-airtable"></a>**Slack, Notion, Linear, HubSpot, ClickUp, Airtable**: each provider's app.
 - <a id="connections-fathom"></a>**Fathom**: an API key per person, with no free identity call, so a connected account reads Key saved ("Signed in, not checked").
+
+<a id="client-portal-window"></a>
+### Client Portal window
+
+The Client Portal window lets agents read the owner's own Client Portal: its clients, projects, support tickets, CRM leads, billing, and when each client was last in touch. It only reads. Nothing in it changes, sends or charges anything in the Portal, and it has no screen and no route of its own: it is ten agent tools and one Connections entry, Client Portal (`/connections#portal`). The Portal side is its agent API v1 (the Portal's `docs/agent-api.md`). The code is `desktop/backend-go/internal/founderos/portal` (the client and its fake) and `portal/tools` (the tools).
+
+**Switching it on, at both ends**
+
+1. On the Portal: make a key of 32 or more characters with no spaces, for example `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`, set it as `PORTAL_AGENT_API_KEY` in the Portal's environment and restart the Portal. Until it has a key, every address under `/api/agent/v1` answers 404.
+2. In FounderOS: open Connections, Client Portal, and save the Portal's address (`https://portal.example.com`; the API's own address, ending in `/api/agent/v1`, works too) and the same key. An admin saves them; the key is sealed like every workspace key and never shown again. The check calls `GET /api/agent/v1/health` with the key: Live when it answers, Error with the reason when it doesn't (for example "answered 404, so its agent API is switched off" or "refused the key (HTTP 401)").
+3. On each agent that should read the Portal: grant the tools it needs on the agent's sheet (or `PUT /api/v1/fos/agents/<id>/tools`). No agent has them by default, built-in or new.
+
+To switch it off, remove the key at either end. A new key on the Portal stops the old one at once (the Portal keeps no grace period); save the new one here.
+
+The install-wide default below serves every workspace that hasn't saved its own address and key. Set it only on a server with one workspace: with more, every workspace could read your Portal once one of its agents is granted a tool.
+
+| Var | Default | Required | What it does |
+|---|---|---|---|
+| `PORTAL_URL` | empty | no | the install-wide Portal address: https, or plain http only to this machine (localhost, 127.0.0.1) |
+| `PORTAL_AGENT_API_KEY` | empty | no | the install-wide key: the Portal's own `PORTAL_AGENT_API_KEY` |
+
+**What the client does.** GET only, with `Authorization: Bearer <key>`, 15 seconds a request, and at most 2 MB of an answer read. It refuses a plain http address unless the host is this machine, and it never follows a redirect, so the key goes to the saved address and nowhere else. It checks every parameter before it calls (ids are letters, digits, `_` and `-`, up to 64 characters; `since` is a date or a time with its zone, from 2000 up to now; paging is `limit` 1 to 100 and `offset` 0 to 50000) and sends only the parameters each route takes. The Portal's 404 while it has no key, 401, 400 (with its reason), 429 (it allows 120 requests a minute) and 5xx each come back in their own words. A 404 for one item is checked against the health route, so "has no client with id X" and "its agent API is switched off" read differently.
+
+**The tools.** All are read, all are opt-in, and all are tied to the Client Portal connection: without a usable key they read Not set up with a Set up link, and the model isn't offered them. The list tools take `limit` (1 to 50, default 20) and `offset` (the last answer's `page.nextOffset`). One result is at most 48 KB: a longer answer is cut list by list, the newest kept, and the result says what was cut (a cut page's `nextOffset` carries on from the last item shown).
+
+| Tool | Arguments | What it returns |
+|---|---|---|
+| `portal_list_clients` | `limit`, `offset` | the roster, newest account first: name, company, account status, each project with its stage and billing (status, monthly price), open tickets, tickets waiting on your team, open failed payments. No email or phone |
+| `portal_get_client` | `id` | one client in full: email, phone, texting opt-out, saved contacts, projects with billing, open tickets with whose turn it is, open failed payments, last contact by channel, the deals sold to them |
+| `portal_list_projects` | `stage`, `client_id`, `limit`, `offset` | projects, newest first: owner's name, site address, billing, open task and ticket counts |
+| `portal_get_project` | `id` | one project: billing, the features switched on, the site monitor's last answer, the open tasks on the admin board |
+| `portal_list_tickets` | `status` (default `open`, every open status), `project_id`, `client_id`, `since`, `limit`, `offset` | tickets, newest first: subject, who opened it, age, whose turn it is, days waiting. No message text |
+| `portal_get_ticket` | `id`, `messages` (1 to 50, default 10) | one ticket with its newest messages, each cut at 2,000 characters; internal notes never |
+| `portal_list_leads` | `status`, `stage` (a deal stage id), `since`, `limit`, `offset` | CRM leads, newest first: name, business, status, source, rep, last touch, next step, open deal |
+| `portal_get_lead` | `id` | one lead: the list's fields plus website, deals, open tasks and recent activity (its kind and time, never its text) |
+| `portal_billing_summary` | none | monthly recurring revenue from the Portal's daily copy of Stripe (list prices, discounts not taken off), open failed payments, projects whose billing is at risk |
+| `portal_last_contact` | `client_id` or `project_id` (not both), `limit`, `offset` | the latest inbound and outbound contact by channel (tickets, project chat, texts, meetings) with the days since, and the next meeting booked. Dates only |
+
+**Personal data.** The key reads every client's data, as an admin reads the Portal's own screens: treat it like an admin password, and keep it out of git, chats and logs. Through these tools an agent can read client, contact and company names, project names and website addresses (every tool but the billing summary names people or businesses); email addresses, phone numbers, the texting opt-out and saved contacts (`portal_get_client` only); ticket subjects and the names of who opened and who handles each ticket; ticket message text and each sender's name (`portal_get_ticket` only); lead names, businesses, websites, reps' names and task titles; deal titles and amounts; staff names on tasks; and the dates of contact, never what was said. The Portal never returns a password, token, key, card or bank detail, Stripe customer id, invoice link, a lead's email, phone or address, notes, or activity text. A tool's result is kept in the agent's run like any tool result, so grant these tools agent by agent, only where the work needs them.
+
+**Outside text.** Names, ticket subjects and ticket messages are written by the Portal's own users. Every window tool is listed as outside text (`agents/egress.go`), so a turn that read the Portal asks before any tool that sends data out, even on an auto-approve grant.
+
+**The fake.** `FOS_FAKES=portal`, and a demo workspace always, answers from the Portal's own example answers (`portal/testdata/agent-api`, copied byte for byte from the Portal's `tests/fixtures/agent-api`) through the same client code. It holds one item of each kind (client `user_ada`, project `proj_bakery`, ticket `tkt_1`, lead `lead_mila`); any other id is not found. A fake never reads Live. In a demo workspace the Connections board lists the Client Portal as Available, and its tools still answer from the examples.
 
 ### Brain
 
@@ -456,6 +500,7 @@ With the defaults (`0`, `0`) nothing costs money. The cap is counted in the API 
 | Apify | `apify` | `APIFY_TOKEN` | every run | the free `GET /v2/users/me` check |
 | Zernio | `zernio` | `ZERNIO_API_KEY` | | a health call (none pinned yet) |
 | Attio, GoHighLevel, Trakyo | none by default | their keys | no | each tool's request paths and a health call |
+| Client Portal | `portal` (not in the default list) | `PORTAL_URL`, `PORTAL_AGENT_API_KEY` | no | every route against a live Portal; only the Portal's own example answers are pinned |
 | Stripe | `stripe` | `STRIPE_SECRET_KEY` (start with a test key), the price ids | a plan bought with a live key | |
 | Studio workers | `worker` | a registered worker, `GLASSJAW_PIPELINE_SHA`, the bundle; cloud workers also need live MIOSA | cloud jobs | the pipeline's `build-editor-bundle.sh`, `editor/manifest.yaml` and self-check heartbeat aren't on any pushed branch; the adapter supplies its own until they are |
 | Google Drive | `drive` | the Google app and a connected Google account | no | |

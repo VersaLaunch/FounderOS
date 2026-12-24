@@ -25,6 +25,7 @@ var fixtureCreds = map[string]string{
 	"FOS_MIOSA_API_KEY": "msk_fixture_key_000", "CINTEL_URL": "http://unused", "CINTEL_INTERNAL_KEY": "cintel-fixture-internal-key-0000000000",
 	"ANTHROPIC_API_KEY": "sk-ant-fixture-000", "APIFY_TOKEN": "apify_api_fixture", "ATTIO_API_KEY": "attio-fixture",
 	"GHL_API_KEY": "ghl-fixture", "GHL_LOCATION_ID": "loc_fixture", "STRIPE_SECRET_KEY": "sk_test_fixture", "MANYCHAT_API_KEY": "mc-fixture",
+	"PORTAL_URL": "https://portal.invalid", "PORTAL_AGENT_API_KEY": "portal-stand-in-agent-key-0000000000",
 }
 
 func TestCheckFixtures(t *testing.T) {
@@ -41,10 +42,10 @@ func TestCheckFixtures(t *testing.T) {
 	if strings.Join(have, ",") != strings.Join(slugs, ",") {
 		t.Fatalf("fixture dirs %v, checks %v: every check needs testdata/checks/<slug>/{ok,unauthorized,timeout}.json", have, slugs)
 	}
-	// 11 services and 9 providers: zernio and trakyo (no pinned path, Q4)
+	// 12 services and 9 providers: zernio and trakyo (no pinned path, Q4)
 	// and fathom (no identity call) have none.
-	if len(slugs) != 18 {
-		t.Fatalf("%d checks, want 18", len(slugs))
+	if len(slugs) != 19 {
+		t.Fatalf("%d checks, want 19", len(slugs))
 	}
 	for slug := range connections.NoCheckDetails {
 		if connections.HasCheck(slug) {

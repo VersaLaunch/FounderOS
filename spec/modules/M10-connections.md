@@ -14,7 +14,7 @@ honest state for each from a live health call; stores workspace keys encrypted, 
 connect flows; and gives every other module the `SetupLink` contract and the Go `Require` gate.
 
 Done when:
-- the catalogue has 69 entries (10 OAuth, 11 service, 48 catalogue-only) generated from one Go source;
+- the catalogue has 69 entries (10 OAuth, 11 service, 48 catalogue-only) generated from one Go source (70 and 12 service since the Client Portal window was added, 2026-12-23);
 - no entry is ever Live without a successful health call made against its current credential in the last 15 minutes,
   and no fake is ever Live;
 - no API response, log line, activity row or idempotency record contains a secret;

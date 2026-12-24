@@ -38992,7 +38992,7 @@ paths:
             $ref: '#/components/schemas/ConnectionKind'
       responses:
         '200':
-          description: The whole catalogue (69 entries, a bounded list), filtered
+          description: The whole catalogue (70 entries, a bounded list), filtered
           content:
             application/json:
               schema:

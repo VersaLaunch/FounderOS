@@ -33,6 +33,8 @@ var canaryEnv = map[string]string{
 	"ATTIO_API_KEY":         "attio-canary-000000000000",
 	"GHL_API_KEY":           "ghl-canary-000000000000",
 	"TRAKYO_API_KEY":        "trk-canary-000000000000",
+	"PORTAL_URL":            "https://portal.canary.invalid",
+	"PORTAL_AGENT_API_KEY":  "portal-canary-0000000000000000000000",
 }
 
 func canaryBuild(t *testing.T) (*platform.Deps, demoWS) {

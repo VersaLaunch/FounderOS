@@ -13,7 +13,8 @@ var Categories = []string{
 	"Finance", "Marketing", "Storage", "Knowledge", "AI & Automation", "Creative",
 }
 
-// The catalogue: 10 OAuth, 11 service and 48 catalogue-only entries (§4.3).
+// The catalogue: 10 OAuth, 12 service and 48 catalogue-only entries (§4.3;
+// the twelfth service is the Client Portal window, added after the spec).
 // This is the one source; catalog-gen writes web/src/api/catalog.gen.ts
 // from it. Endpoints outside research/05 come from vendor docs and are
 // pinned by the fixtures in testdata/checks.
@@ -87,6 +88,14 @@ var catalogue = []Entry{
 		},
 		Check: "GET /locations/{GHL_LOCATION_ID}",
 		Loss:  "Funnel stops reading the GoHighLevel pipeline."},
+	{Slug: "portal", Name: "Client Portal", Tagline: "Your clients, tickets and billing, read only", Category: "CRM & Sales",
+		Kind: KindService, Scope: ScopeWorkspaceOrInstall, Fake: "portal", Docs: "connections-client-portal",
+		Fields: []Field{
+			{Name: "PORTAL_URL", Label: "Portal address", Required: true, Pattern: `^https?://`},
+			{Name: "PORTAL_AGENT_API_KEY", Label: "Agent API key", Secret: true, Required: true, Pattern: `^\S{32,}$`},
+		},
+		Check: "GET /api/agent/v1/health with the key",
+		Loss:  "Agents granted the Client Portal tools stop reading its clients, projects, tickets, leads and billing."},
 	{Slug: "stripe", Name: "Stripe", Tagline: "Payments and invoices", Category: "Finance",
 		Kind: KindService, Scope: ScopeWorkspaceOrInstall, Fake: "stripe", Popular: true, Bringup: BringupOptional,
 		Aliases: []string{"payments"}, Docs: "connections-stripe",

@@ -1,0 +1,15 @@
+{
+  "_fixture": {
+    "source": "the Client Portal agent API contract (docs/agent-api.md) and its own example answer tests/fixtures/agent-api/health.json, which the Portal tests prove its code makes; 401 is its answer to a missing, malformed or wrong key",
+    "verified_live": false,
+    "recorded": "2026-12-23"
+  },
+  "routes": {
+    "/api/agent/v1/health": {
+      "status": 401,
+      "body": {
+        "error": "unauthorized"
+      }
+    }
+  }
+}

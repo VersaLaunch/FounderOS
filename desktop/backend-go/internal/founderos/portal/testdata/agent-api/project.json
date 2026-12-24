@@ -1,0 +1,61 @@
+{
+  "data": {
+    "id": "proj_bakery",
+    "name": "Bright Bakery site",
+    "clientId": "user_ada",
+    "stage": "live",
+    "siteUrl": "https://brightbakery.example",
+    "createdAt": "2026-01-06T10:00:00.000Z",
+    "billing": {
+      "status": "active",
+      "bucket": "active",
+      "method": "stripe",
+      "billedUnderProjectId": null,
+      "monthlyPrice": {
+        "cents": 14900,
+        "currency": "usd",
+        "stripeStatus": "active",
+        "periodEnd": "2026-12-31",
+        "capturedAt": "2026-12-20T06:00:00.000Z"
+      }
+    },
+    "clientName": "Ada Lovelace",
+    "updatedAt": "2026-12-01T08:00:00.000Z",
+    "features": [
+      "blog",
+      "store"
+    ],
+    "site": {
+      "status": "up",
+      "checkedAt": "2026-12-20T14:00:00.000Z"
+    },
+    "openTicketCount": 1,
+    "openTaskCount": 2,
+    "openTasksHasMore": false,
+    "openTasks": [
+      {
+        "id": "atask_1",
+        "title": "Launch the holiday menu",
+        "status": "in_progress",
+        "priority": "high",
+        "blocked": false,
+        "projectedOn": "2027-01-15",
+        "assignedToName": "Dee Designer",
+        "createdAt": "2026-12-01T10:00:00.000Z",
+        "updatedAt": "2026-12-19T10:00:00.000Z"
+      },
+      {
+        "id": "atask_2",
+        "title": "Waiting on photos",
+        "status": "todo",
+        "priority": "medium",
+        "blocked": true,
+        "projectedOn": null,
+        "assignedToName": null,
+        "createdAt": "2026-12-05T10:00:00.000Z",
+        "updatedAt": null
+      }
+    ]
+  },
+  "asOf": "2026-12-20T15:00:00.000Z"
+}

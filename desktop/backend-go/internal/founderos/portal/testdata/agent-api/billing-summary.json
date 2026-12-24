@@ -1,0 +1,103 @@
+{
+  "data": {
+    "mrr": {
+      "available": true,
+      "periodEnd": "2026-12-31",
+      "capturedAt": "2026-12-20T06:00:03.000Z",
+      "currency": "usd",
+      "totalCents": 24800,
+      "subscriptionsCounted": 2,
+      "countedStatuses": [
+        "active",
+        "past_due"
+      ],
+      "subscriptions": [
+        {
+          "subscriptionId": "sub_bakery",
+          "projectId": "proj_bakery",
+          "projectName": "Bright Bakery site",
+          "clientId": "user_ada",
+          "monthlyCents": 14900,
+          "stripeStatus": "active",
+          "countedInMrr": true
+        },
+        {
+          "subscriptionId": "sub_cafe",
+          "projectId": "proj_cafe",
+          "projectName": "Corner Café",
+          "clientId": "user_ben",
+          "monthlyCents": 9900,
+          "stripeStatus": "past_due",
+          "countedInMrr": true
+        },
+        {
+          "subscriptionId": "sub_trial",
+          "projectId": null,
+          "projectName": null,
+          "clientId": null,
+          "monthlyCents": 4900,
+          "stripeStatus": "trialing",
+          "countedInMrr": false
+        },
+        {
+          "subscriptionId": "sub_gone",
+          "projectId": null,
+          "projectName": null,
+          "clientId": null,
+          "monthlyCents": 0,
+          "stripeStatus": "canceled",
+          "countedInMrr": false
+        }
+      ],
+      "subscriptionsHasMore": false
+    },
+    "failedPayments": {
+      "openInvoiceCount": 2,
+      "totalDueCents": 14800,
+      "items": [
+        {
+          "projectId": "proj_cafe",
+          "projectName": "Corner Café",
+          "clientId": "user_ben",
+          "amountDueCents": 9900,
+          "currency": "usd",
+          "attemptCount": 2,
+          "declineCode": "insufficient_funds",
+          "isFinal": false,
+          "requiresAction": false,
+          "nextAttemptAt": "2026-12-22T03:00:00.000Z",
+          "acknowledged": true,
+          "failedAt": "2026-12-15T03:00:00.000Z",
+          "invoiceId": "in_cafe_dec"
+        },
+        {
+          "projectId": null,
+          "projectName": null,
+          "clientId": "user_cy",
+          "amountDueCents": 4900,
+          "currency": "usd",
+          "attemptCount": 4,
+          "declineCode": null,
+          "isFinal": true,
+          "requiresAction": true,
+          "nextAttemptAt": null,
+          "acknowledged": false,
+          "failedAt": "2026-12-05T03:00:00.000Z",
+          "invoiceId": "in_other"
+        }
+      ],
+      "itemsHasMore": false
+    },
+    "atRiskProjects": [
+      {
+        "projectId": "proj_cafe",
+        "projectName": "Corner Café",
+        "clientId": "user_ben",
+        "billingStatus": "past_due",
+        "statusSince": "2026-12-12T03:00:00.000Z"
+      }
+    ],
+    "atRiskProjectsHasMore": false
+  },
+  "asOf": "2026-12-20T15:00:00.000Z"
+}

@@ -44,7 +44,7 @@ func TestHonestyForcedNotSetUp(t *testing.T) {
 	e.s.SetEnv(e.vars.get)
 
 	l := e.list(a, &a.owner, "")
-	if len(l.Items) != 69 || l.Summary.Live != 0 || l.Summary.KeySaved != 0 || l.Summary.Error != 0 || l.Summary.NotSetUp != 69 || l.Summary.Connectable != 21 {
+	if len(l.Items) != 70 || l.Summary.Live != 0 || l.Summary.KeySaved != 0 || l.Summary.Error != 0 || l.Summary.NotSetUp != 70 || l.Summary.Connectable != 22 {
 		t.Fatalf("summary %+v (%d items)", l.Summary, len(l.Items))
 	}
 	for _, v := range l.Items {
@@ -61,7 +61,7 @@ func TestHonestyForcedNotSetUp(t *testing.T) {
 	r := e.do("GET", base+"/summary", &a.member, a.ws, nil)
 	want(t, r, 200)
 	r.json(t, &sum)
-	if sum.NotSetUp != 69 || sum.Live != 0 {
+	if sum.NotSetUp != 70 || sum.Live != 0 {
 		t.Fatalf("summary route %+v", sum)
 	}
 	for _, slug := range connections.Connectable() {
@@ -128,6 +128,9 @@ func TestSecretsNeverEchoed(t *testing.T) {
 			}
 			if f.Name == "STRIPE_WEBHOOK_SECRET" {
 				v = "whsec_" + marker
+			}
+			if f.Name == "PORTAL_AGENT_API_KEY" {
+				v = marker + "-portal" // the Portal's keys are 32 or more characters
 			}
 			r := e.do("PUT", base+"/"+en.Slug+"/secrets", &a.admin, a.ws, map[string]any{"values": map[string]string{f.Name: v}}, map[string]string{"Idempotency-Key": "echo-" + en.Slug + f.Name})
 			want(t, r, 200)

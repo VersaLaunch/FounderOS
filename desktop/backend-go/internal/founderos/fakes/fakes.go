@@ -1,7 +1,9 @@
 // Package fakes is the §6.13 fake framework. FOS_FAKES=llm,miosa,cintel,
 // zernio,apify,oe,stripe,worker,drive swaps Go fakes in behind the same
 // interfaces the real clients satisfy. M04 Funnel adds attio, gohighlevel
-// and trakyo: source fakes behind its own clients (funnel.Fake).
+// and trakyo: source fakes behind its own clients (funnel.Fake). The Client
+// Portal window adds portal: the Portal's own example answers behind the real
+// client (portal.Fake).
 //
 // Every fake has:
 //   - a scenario switch (ok, slow, error, not_configured), read from

@@ -1,0 +1,54 @@
+{
+  "data": [
+    {
+      "id": "proj_bakery",
+      "name": "Bright Bakery site",
+      "clientId": "user_ada",
+      "stage": "live",
+      "siteUrl": "https://brightbakery.example",
+      "createdAt": "2026-01-06T10:00:00.000Z",
+      "billing": {
+        "status": "active",
+        "bucket": "active",
+        "method": "stripe",
+        "billedUnderProjectId": null,
+        "monthlyPrice": {
+          "cents": 14900,
+          "currency": "usd",
+          "stripeStatus": "active",
+          "periodEnd": "2026-12-31",
+          "capturedAt": "2026-12-20T06:00:00.000Z"
+        }
+      },
+      "clientName": "Ada Lovelace",
+      "updatedAt": "2026-12-01T08:00:00.000Z",
+      "openTaskCount": 2,
+      "openTicketCount": 1
+    },
+    {
+      "id": "proj_bakery_store",
+      "name": "Bright Bakery store",
+      "clientId": "user_ada",
+      "stage": "building",
+      "siteUrl": null,
+      "createdAt": "2026-06-01T10:00:00.000Z",
+      "billing": {
+        "status": "active",
+        "bucket": "active",
+        "method": "stripe",
+        "billedUnderProjectId": "proj_bakery",
+        "monthlyPrice": null
+      },
+      "clientName": "Ada Lovelace",
+      "updatedAt": "2026-12-15T08:00:00.000Z",
+      "openTaskCount": 0,
+      "openTicketCount": 0
+    }
+  ],
+  "page": {
+    "limit": 2,
+    "offset": 0,
+    "nextOffset": 2
+  },
+  "asOf": "2026-12-20T15:00:00.000Z"
+}

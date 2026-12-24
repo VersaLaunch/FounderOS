@@ -15,6 +15,7 @@ import (
 
 	"github.com/rhl/businessos-backend/internal/founderos/miosa"
 	"github.com/rhl/businessos-backend/internal/founderos/oe"
+	"github.com/rhl/businessos-backend/internal/founderos/portal"
 )
 
 // Error codes a check can end with (§4.2 error_code).
@@ -76,6 +77,7 @@ var checks = map[string]checkFunc{
 	"apify":          bearerJSON("https://api.apify.com", "/v2/users/me", "Apify", nil),
 	"attio":          checkAttio,
 	"gohighlevel":    checkGHL,
+	"portal":         checkPortal,
 	"stripe":         checkStripe,
 	"manychat":       checkManyChat,
 	"gmail":          oauthGET("https://gmail.googleapis.com", "/gmail/v1/users/me/profile", "Gmail", nil),
@@ -505,6 +507,46 @@ func checkGHL(ctx context.Context, in checkInput) CheckResult {
 	loc := url.PathEscape(in.creds["GHL_LOCATION_ID"])
 	r, _ := getJSON(ctx, in, "GoHighLevel", in.baseOr("https://services.leadconnectorhq.com")+"/locations/"+loc,
 		map[string]string{"Authorization": "Bearer " + in.creds["GHL_API_KEY"], "Version": "2021-07-28"}, nil)
+	return r
+}
+
+// checkPortal is the Client Portal's GET /api/agent/v1/health with the key,
+// through the window's own client: https only (plain http just to loopback),
+// no redirect followed, so the key goes to the saved address and nowhere else.
+// A Portal with no key set answers 404, which reads as switched off.
+func checkPortal(ctx context.Context, in checkInput) CheckResult {
+	start := time.Now()
+	api, err := portal.New(in.baseOr(in.creds[portal.FieldURL]), in.creds[portal.FieldKey], in.hc)
+	if err != nil {
+		return CheckResult{ErrorCode: CodeRefused, Detail: err.Error()}
+	}
+	h, err := api.Health(ctx)
+	r := CheckResult{LatencyMS: int(time.Since(start) / time.Millisecond)}
+	if err != nil {
+		var pe *portal.Error
+		if !errors.As(err, &pe) {
+			return failNet(ctx, portal.Name, err, time.Since(start))
+		}
+		r.HTTPStatus, r.Detail = pe.Status, pe.Message
+		switch pe.Kind {
+		case portal.KindUnauthorized:
+			r.ErrorCode = CodeUnauthorized
+		case portal.KindTimeout:
+			r.ErrorCode = CodeTimeout
+		case portal.KindUnreachable:
+			r.ErrorCode = CodeUnreachable
+		case portal.KindBadAnswer, portal.KindTooLarge:
+			r.ErrorCode = CodeBadResponse
+		default:
+			r.ErrorCode = CodeRefused
+		}
+		return r
+	}
+	r.OK, r.HTTPStatus = true, http.StatusOK
+	if !h.Data.OK || h.Data.Version != "v1" {
+		return badResponse(r, "The Client Portal answered its health check without ok and version v1.")
+	}
+	r.Meta = map[string]any{"version": h.Data.Version, "routes": len(h.Data.Routes)}
 	return r
 }
 

@@ -1,0 +1,113 @@
+{
+  "data": {
+    "id": "lead_mila",
+    "name": "Mila Watrel",
+    "company": "Mila's Flowers 🌸",
+    "status": "contacted",
+    "source": "website",
+    "assignedToName": "Rita Rep",
+    "createdAt": "2026-12-01T10:00:00.000Z",
+    "lastActivityAt": "2026-12-19T09:00:00.000Z",
+    "daysSinceActivity": 1,
+    "lastTouch": {
+      "type": "email_received",
+      "at": "2026-12-18T09:30:00.000Z",
+      "daysAgo": 2
+    },
+    "nextStep": {
+      "id": "task_1",
+      "title": "Send the proposal",
+      "type": "email",
+      "priority": "high",
+      "dueAt": "2026-12-19T17:00:00.000Z",
+      "overdue": true,
+      "assignedToName": "Rita Rep"
+    },
+    "openDeal": {
+      "id": "deal_mila_open",
+      "title": "Mila's Flowers: Starter",
+      "stage": {
+        "id": "stage_proposal",
+        "name": "Proposal Sent"
+      },
+      "valueCents": 0,
+      "recurringValueCents": 9900,
+      "expectedCloseOn": "2026-12-31"
+    },
+    "website": "https://milasflowers.example",
+    "deals": [
+      {
+        "id": "deal_mila_open",
+        "title": "Mila's Flowers: Starter",
+        "stage": {
+          "id": "stage_proposal",
+          "name": "Proposal Sent",
+          "won": false,
+          "lost": false
+        },
+        "valueCents": 0,
+        "recurringValueCents": 9900,
+        "setupFeeCents": null,
+        "setupFeeLabel": null,
+        "expectedCloseOn": "2026-12-31",
+        "closedAt": null,
+        "createdAt": "2026-12-16T10:00:00.000Z"
+      },
+      {
+        "id": "deal_mila_lost",
+        "title": "Mila's Flowers: first try",
+        "stage": {
+          "id": "stage_lost",
+          "name": "Closed Lost",
+          "won": false,
+          "lost": true
+        },
+        "valueCents": 50000,
+        "recurringValueCents": 0,
+        "setupFeeCents": null,
+        "setupFeeLabel": null,
+        "expectedCloseOn": null,
+        "closedAt": "2026-12-05T10:00:00.000Z",
+        "createdAt": "2026-12-02T10:00:00.000Z"
+      }
+    ],
+    "openTasks": [
+      {
+        "id": "task_1",
+        "title": "Send the proposal",
+        "type": "email",
+        "priority": "high",
+        "dueAt": "2026-12-19T17:00:00.000Z",
+        "overdue": true,
+        "assignedToName": "Rita Rep"
+      },
+      {
+        "id": "task_2",
+        "title": "Follow up call",
+        "type": "follow_up",
+        "priority": "medium",
+        "dueAt": null,
+        "overdue": false,
+        "assignedToName": "Rita Rep"
+      }
+    ],
+    "recentActivity": [
+      {
+        "type": "note",
+        "at": "2026-12-19T09:00:00.000Z",
+        "byName": "Rita Rep"
+      },
+      {
+        "type": "email_received",
+        "at": "2026-12-18T09:30:00.000Z",
+        "byName": "Rita Rep"
+      },
+      {
+        "type": "call",
+        "at": "2026-12-15T15:00:00.000Z",
+        "byName": null
+      }
+    ]
+  },
+  "asOf": "2026-12-20T15:00:00.000Z"
+}

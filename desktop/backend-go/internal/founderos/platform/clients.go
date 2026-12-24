@@ -30,6 +30,7 @@ var ServiceSlugs = []string{
 	"attio", "gohighlevel", "trakyo", "email", "fetch", "connections",
 	"webpush",  // W14: Web Push to Apple's and Google's push services; a demo scope never pushes
 	"terminal", // W13: this Mac's shell (Electron's PTY); a demo scope gets the scripted fake (W12-29)
+	"portal",   // the Client Portal window: the owner's own Portal, read only; its fake serves the Portal's example answers
 }
 
 // KnownSlug reports whether slug is in ServiceSlugs.

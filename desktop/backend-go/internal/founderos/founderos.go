@@ -41,6 +41,8 @@ import (
 	"github.com/rhl/businessos-backend/internal/founderos/modules"
 	"github.com/rhl/businessos-backend/internal/founderos/oe"
 	"github.com/rhl/businessos-backend/internal/founderos/platform"
+	"github.com/rhl/businessos-backend/internal/founderos/portal"
+	portaltools "github.com/rhl/businessos-backend/internal/founderos/portal/tools"
 	"github.com/rhl/businessos-backend/internal/founderos/security"
 	"github.com/rhl/businessos-backend/internal/founderos/security/desktopauth"
 	"github.com/rhl/businessos-backend/internal/founderos/security/mfaroutes"
@@ -180,6 +182,7 @@ func Build(cfg platform.Config, pool *pgxpool.Pool, rdb *redis.Client) *platform
 	skills.Attach(d)     // M08: the skills view, the knowledge skill ring and M05's skills bridge
 	studio.Attach(d)     // M02 Studio (after compute, storage and the fakes)
 	funnel.Attach(d)     // M04 Funnel (its source fakes and the delete approval kind)
+	portal.Attach(d)     // the Client Portal window: its slug and its fake (the tools register with the routes)
 	contentlab.Attach(d) // M03 Content Lab (after cintel and links)
 	// M01 Home: its providers over every module and the team graph view.
 	home.Attach(d)
@@ -304,6 +307,7 @@ func RegisterRoutes(api *gin.RouterGroup, auth gin.HandlerFunc, d *platform.Deps
 	blueprint.Register(session, d)  // M09: /fos/blueprint and view=blueprint
 	demo.Register(session, d)       // W12: /fos/settings/demo
 	registerComputeUsageTools(d)
+	portaltools.Register(d) // the Client Portal window's read tools (opt-in, no routes)
 	// M01 Home: /fos/home and home_summary.
 	home.Register(session, d)
 	desktopauth.Register(d)   // W01-SEC-05g: POST /fos/auth/desktop/exchange

@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "id": "lead_mila",
+      "name": "Mila Watrel",
+      "company": "Mila's Flowers 🌸",
+      "status": "contacted",
+      "source": "website",
+      "assignedToName": "Rita Rep",
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "lastActivityAt": "2026-12-19T09:00:00.000Z",
+      "daysSinceActivity": 1,
+      "lastTouch": {
+        "type": "email_received",
+        "at": "2026-12-18T09:30:00.000Z",
+        "daysAgo": 2
+      },
+      "nextStep": {
+        "id": "task_1",
+        "title": "Send the proposal",
+        "type": "email",
+        "priority": "high",
+        "dueAt": "2026-12-19T17:00:00.000Z",
+        "overdue": true,
+        "assignedToName": "Rita Rep"
+      },
+      "openDeal": {
+        "id": "deal_mila_open",
+        "title": "Mila's Flowers: Starter",
+        "stage": {
+          "id": "stage_proposal",
+          "name": "Proposal Sent"
+        },
+        "valueCents": 0,
+        "recurringValueCents": 9900,
+        "expectedCloseOn": "2026-12-31"
+      }
+    },
+    {
+      "id": "lead_noah",
+      "name": null,
+      "company": "Noah Plumbing",
+      "status": "qualified",
+      "source": "scraper",
+      "assignedToName": null,
+      "createdAt": "2026-11-20T10:00:00.000Z",
+      "lastActivityAt": null,
+      "daysSinceActivity": null,
+      "lastTouch": null,
+      "nextStep": null,
+      "openDeal": null
+    }
+  ],
+  "page": {
+    "limit": 2,
+    "offset": 0,
+    "nextOffset": 2
+  },
+  "asOf": "2026-12-20T15:00:00.000Z"
+}

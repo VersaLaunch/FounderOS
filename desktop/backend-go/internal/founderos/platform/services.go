@@ -172,8 +172,9 @@ func (s *Services) Check(ctx context.Context, fresh bool) []ServiceHealth {
 	return out
 }
 
-// KnownFakes are the §6.13 fakes, in the FOS_FAKES order.
-var KnownFakes = []string{"llm", "miosa", "cintel", "zernio", "apify", "oe", "stripe", "worker", "drive"}
+// KnownFakes are the §6.13 fakes, in the FOS_FAKES order, and the Client
+// Portal window's (portal), which has a Connections entry of its own.
+var KnownFakes = []string{"llm", "miosa", "cintel", "zernio", "apify", "oe", "stripe", "worker", "drive", "portal"}
 
 // SystemStatus is GET /api/v1/fos/system.
 type SystemStatus struct {

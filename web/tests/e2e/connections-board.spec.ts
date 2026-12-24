@@ -40,10 +40,10 @@ test.describe('with a few tools set up', () => {
     await expect(zoom).toContainText('No connector yet');
     await expect(zoom.getByRole('button')).toHaveCount(0);
     // Each entry has exactly one card, and the states read only the four labels.
-    await expect(page.locator('main [data-slug]')).toHaveCount(69);
+    await expect(page.locator('main [data-slug]')).toHaveCount(70);
     await expect(page.locator('main').getByText('Connected', { exact: true })).toHaveCount(0);
     await expect(page.getByRole('heading', { name: 'Connections' })).toBeVisible();
-    await expect(page.locator('main [data-slot="page-header"]')).toContainText('1 live · 2 key saved · 1 error · 65 not set up');
+    await expect(page.locator('main [data-slot="page-header"]')).toContainText('1 live · 2 key saved · 1 error · 66 not set up');
   });
 
   test('search and the state chips are the block\'s; the category is a typed search param', async ({ page }) => {
@@ -54,7 +54,7 @@ test.describe('with a few tools set up', () => {
     await expect(page.locator('main [data-slug]')).toHaveCount(1);
     await expect(page.locator('main [id="stripe"]')).toBeVisible();
     await chips.getByRole('button', { name: /^Error/ }).click();
-    await expect(page.locator('main [data-slug]')).toHaveCount(69);
+    await expect(page.locator('main [data-slug]')).toHaveCount(70);
     await page.getByRole('searchbox', { name: 'Search tools' }).fill('notion');
     await expect(page.locator('main [data-slug]')).toHaveCount(1);
     await page.getByRole('searchbox', { name: 'Search tools' }).fill('zzzz');
@@ -64,7 +64,7 @@ test.describe('with a few tools set up', () => {
     await expect(page.locator('main [data-slug]')).toHaveCount(6);
     await expect(page.locator('main [id="stripe"]')).toBeVisible();
     await page.goto('/connections?category=Bogus');
-    await expect(page.locator('main [data-slug]')).toHaveCount(69);
+    await expect(page.locator('main [data-slug]')).toHaveCount(70);
     await page.getByRole('combobox', { name: 'Category' }).click();
     await page.getByRole('option', { name: 'Finance' }).click();
     await expect(page).toHaveURL(/[?&]category=Finance/);
